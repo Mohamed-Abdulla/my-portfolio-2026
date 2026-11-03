@@ -25,6 +25,7 @@ export interface IWorkExperience {
   role: string;
   company: string;
   duration: string;
+  location?: string;
   desc: string[];
 }
 
@@ -36,6 +37,7 @@ export interface IExperienceTimeline {
 export interface IResumeData {
   name: string;
   title: string;
+  subtitle: string;
   profileSummary: string;
   email: string;
   phone: string;
@@ -43,15 +45,35 @@ export interface IResumeData {
   linkedin: string;
   hashnode: string;
   portfolio: string;
+  publishedApps: {
+    name: string;
+    url: string;
+  }[];
+  selectedHighlights: string[];
   areasOfExpertise: string[];
+  skillsCategories: {
+    category: string;
+    skills: string[];
+  }[];
+  independentProjects: {
+    title: string;
+    subtitle: string;
+    bullets: string[];
+  }[];
+  certifications: {
+    title: string;
+    issuer: string;
+  }[];
   education: {
     degree: string;
     institution: string;
     duration: string;
-    gpaOrGrade: string;
     location: string;
+    gpaOrGrade?: string;
   }[];
   awards: string[];
+  interests: string[];
+  languages: string[];
 }
 
 // ----------------------------------------------------
@@ -60,49 +82,147 @@ export interface IResumeData {
 
 export const resumeInfo: IResumeData = {
   name: "Mohamed Abdulla",
-  title: "Full Stack Software Engineer",
+  title: "Full Stack Software Engineer · AI-Native Engineering",
+  subtitle: "4 Years Remote · Technical Solution Design to Production Delivery · App Store & Google Play Published",
   profileSummary: 
-    "Full Stack Software Engineer with nearly 4 years of experience designing, building, and operating production-grade systems for thousands of active users. Owns architecture end to end: API design, event-driven services, authentication and identity infrastructure, observability, and database performance across FastAPI, NestJS, Kafka, RabbitMQ, PostgreSQL, and Docker/Swarm. Also ships cross-platform mobile applications in Flutter, published to the App Store and Google Play, and builds SEO-optimized web platforms in Next.js.",
+    "Full Stack Software Engineer with 4 years of experience designing, securing, and operating production systems for thousands of active users. Owns solutions end to end: backend and API architecture, identity and access management, event-driven services, observability, enterprise integrations, and cross-platform mobile apps. Pairs deep full stack fundamentals with AI-native workflows (agentic coding, context engineering, reusable agent rules and skills) to deliver faster, while validating every AI-generated change against architecture, security, and maintainability standards. Also translates business requirements into technical specifications and implementation plans, and mentors engineers through code reviews.",
   email: "abdabdulla78@gmail.com",
   phone: "+91-6382344165",
   github: "https://github.com/Mohamed-Abdulla",
   linkedin: "https://www.linkedin.com/in/mohamed-abdulla-a4084922a/",
   hashnode: "https://mohamed786.hashnode.dev/",
-  portfolio: "https://mohamedabdulla.dev", // Proposed portfolio link
+  portfolio: "https://mohamedabdulla.vercel.app",
+  publishedApps: [
+    {
+      name: "VitaliT (iOS)",
+      url: "https://apps.apple.com/in/app/vitalit-by-fabulous50s/id6745781494",
+    },
+    {
+      name: "ContractorSync (iOS)",
+      url: "https://apps.apple.com/in/app/contractor-sync/id6751570163",
+    },
+  ],
+  selectedHighlights: [
+    "Shipped two production mobile apps, VitaliT and ContractorSync, to the App Store and Google Play, with VitaliT reaching 4K+ users and running in production for 1.5+ years",
+    "Architected enterprise identity and access management with Kong, Keycloak, OAuth2, OIDC, JWT, RBAC, and HashiCorp Vault",
+    "Implemented encrypted payload handling and secure data exchange across backend and frontend applications",
+    "Built centralized observability (ELK Stack, Filebeat, Uptime Kuma) for production logging, health checks, and incident response",
+    "Established AI-assisted engineering workflows using agent rules, skills, and codebase knowledge graphs, taking a client project from an estimated six-month development scope to approximately eight weeks through structured context engineering and engineering-led validation",
+  ],
   areasOfExpertise: [
-    "Backend & API Architecture",
-    "Event-Driven Systems (Kafka, RabbitMQ)",
-    "Authentication & Identity (OAuth2, OIDC, Keycloak, RBAC, Vault)",
+    "AI Engineering",
     "System Design & Microservices",
-    "Python (FastAPI)",
-    "Node.js & NestJS",
-    "REST & GraphQL APIs",
+    "Event-Driven Systems (Kafka, RabbitMQ)",
+    "Backend Architecture (FastAPI, NestJS, Node.js)",
+    "Identity & Security (Kong, Keycloak, OAuth2, OIDC, Vault)",
+    "Database Optimization (PostgreSQL, MySQL, Oracle, Redis)",
     "Observability (ELK Stack, Filebeat, Uptime Kuma)",
-    "Database Optimization (PostgreSQL, MySQL, Oracle)",
-    "Cloud & DevOps (Docker, Swarm, AWS, Nginx, CI/CD)",
-    "SEO & Web Performance",
-    "Flutter Mobile (iOS & Android)"
+    "Mobile Development (Flutter iOS & Android)",
+    "Modern Web (Next.js, React, Tailwind CSS)",
+    "DevOps & Containers (Docker, Swarm, Nginx, CI/CD)",
+  ],
+  skillsCategories: [
+    {
+      category: "AI Engineering",
+      skills: ["Agentic Development", "Claude", "Google Antigravity", "Agent Rules & Skills", "Graphify"],
+    },
+    {
+      category: "Architecture",
+      skills: ["System Design", "API Design", "Event-Driven Architecture", "Microservices"],
+    },
+    {
+      category: "Languages",
+      skills: ["JavaScript", "TypeScript", "Python", "Java", "Dart"],
+    },
+    {
+      category: "Backend",
+      skills: ["FastAPI", "Node.js", "NestJS", "Express.js", "Spring Boot", "Prisma", "Drizzle", "Sequelize", "GraphQL"],
+    },
+    {
+      category: "Frontend",
+      skills: ["Next.js", "React", "Tailwind CSS", "SEO"],
+    },
+    {
+      category: "Mobile",
+      skills: ["Flutter (iOS & Android)", "App Store & Play Store"],
+    },
+    {
+      category: "Databases",
+      skills: ["PostgreSQL", "MySQL", "Oracle", "MongoDB", "Redis", "Elasticsearch"],
+    },
+    {
+      category: "Messaging",
+      skills: ["Kafka", "RabbitMQ", "ActiveMQ"],
+    },
+    {
+      category: "Cloud & DevOps",
+      skills: ["Docker", "Docker Swarm", "AWS", "Oracle Cloud Infrastructure (OCI)", "Nginx", "CI/CD"],
+    },
+    {
+      category: "Security",
+      skills: ["Keycloak", "Kong", "OAuth2", "OIDC", "JWT", "RBAC", "HashiCorp Vault", "Encryption"],
+    },
+    {
+      category: "Monitoring",
+      skills: ["ELK Stack", "Filebeat", "Uptime Kuma"],
+    },
+  ],
+  independentProjects: [
+    {
+      title: "Wattflow",
+      subtitle: "Energy Consumption Processing Application",
+      bullets: [
+        "Developed an energy consumption processing application using Spring Boot and Apache Kafka, focusing on high-throughput event processing",
+        "Load-tested Kafka-based processing workflows and achieved a measured throughput of 40,000 records per second",
+      ],
+    },
+  ],
+  certifications: [
+    {
+      title: "Building Scalable Java Microservices with Spring Boot and Spring Cloud",
+      issuer: "Google Cloud",
+    },
+    {
+      title: "Full Stack Web Development Internship Program",
+      issuer: "Edureka",
+    },
+    {
+      title: "Front-End Web Development with React",
+      issuer: "Coursera",
+    },
+    {
+      title: "Front-End Web UI Frameworks and Tools: Bootstrap 4",
+      issuer: "Coursera",
+    },
   ],
   education: [
     {
-      degree: "B.Tech in Information Technology",
+      degree: "B.Tech in Information Technology (GPA: 8.0/10)",
       institution: "Francis Xavier Engineering College",
       duration: "2022 – 2025",
-      gpaOrGrade: "GPA: 8",
-      location: "Tirunelveli, India"
+      location: "Tirunelveli",
     },
     {
-      degree: "Diploma in Electrical and Electronics Engineering",
+      degree: "Diploma in Electrical and Electronics Engineering (94%)",
       institution: "Sankar Polytechnic College",
       duration: "2017 – 2020",
-      gpaOrGrade: "94%",
-      location: "Tirunelveli, India"
-    }
+      location: "Tirunelveli",
+    },
   ],
   awards: [
-    "Awarded the Buddy Professional Award in 2nd year of B.Tech for consistent professionalism, collaboration, and peer leadership",
-    "Selected for the highest-paid internship in the cohort based on technical skills, interview performance, and real-world project capability"
-  ]
+    "Awarded the Buddy Professional Award in 2nd year of B.Tech for professionalism, collaboration, and peer leadership",
+    "Selected for the highest-paid internship in the cohort based on technical skills, interview performance, and practical engineering capability",
+  ],
+  interests: [
+    "System Design & Architecture",
+    "Building Side Projects",
+    "Mobile App Development",
+    "Technical Writing",
+  ],
+  languages: [
+    "English (Professional)",
+    "Tamil (Native)",
+  ],
 };
 
 export const aboutsData: IAbout[] = [
@@ -132,8 +252,8 @@ export const projectsData: IProject[] = [
   // 1. Mobile Apps (From Resume highlights)
   {
     title: "VitaliT Fitness App",
-    description: "Led backend and mobile architecture for a production Flutter fitness app featuring AI-powered meal recommendations, gamification modules, subscriptions, and payment gateways. Published to the iOS App Store.",
-    projectLink: "https://apps.apple.com/app/vitalit", // Placeholder/Actual App link
+    description: "Led backend and mobile architecture for a production Flutter fitness app featuring AI-powered meal recommendations, gamification modules, subscriptions, and payment gateways. Live in production for 1.5+ years on the App Store (4K+ users).",
+    projectLink: "https://apps.apple.com/in/app/vitalit-by-fabulous50s/id6745781494",
     codeLink: "https://github.com/Mohamed-Abdulla",
     imgUrl: "/assets/mobile.png",
     tags: ["Mobile App", "Full Stack", "Featured"],
@@ -141,11 +261,21 @@ export const projectsData: IProject[] = [
   },
   {
     title: "ContractorSync Workforce Platform",
-    description: "Designed enterprise attendance tracking client app in Flutter and built a FastAPI/Oracle backend for real-time shift tracking and role-based access for supervisors and admins. Deployed to Google Play Store.",
-    projectLink: "https://play.google.com/store/apps/details?id=contractorsync",
+    description: "Designed enterprise attendance tracking client app in Flutter and built a FastAPI/Oracle backend for real-time shift tracking and role-based access for supervisors and admins. Published to iOS App Store & Google Play.",
+    projectLink: "https://apps.apple.com/in/app/contractor-sync/id6751570163",
     codeLink: "https://github.com/Mohamed-Abdulla",
     imgUrl: "/assets/mobile.png",
     tags: ["Mobile App", "Backend/Services", "Featured"],
+    featured: true
+  },
+  // 2. High-throughput & Distributed Systems
+  {
+    title: "Wattflow Energy Processing",
+    description: "Developed an energy consumption processing application using Spring Boot and Apache Kafka, focusing on high-throughput event processing. Load-tested Kafka-based processing workflows and achieved a measured throughput of 40,000 records per second.",
+    projectLink: "https://github.com/Mohamed-Abdulla",
+    codeLink: "https://github.com/Mohamed-Abdulla",
+    imgUrl: "/assets/kafka.svg",
+    tags: ["Backend/Services", "Featured"],
     featured: true
   },
   // 2. High-scale Backends (From Resume / Sanity)
@@ -336,28 +466,35 @@ export const experienceTimeline: IExperienceTimeline[] = [
       {
         role: "Full Stack Developer",
         company: "Colakin",
-        duration: "11/2022 – Present (Remote)",
+        duration: "11/2022 – Present",
+        location: "Remote",
         desc: [
-          "Led backend and mobile architecture for VitaliT, a production Flutter fitness app featuring AI-powered meal recommendations, gamification, subscriptions, and App Store payments.",
-          "Designed ContractorSync, an enterprise attendance platform with Flutter mobile clients and a FastAPI/Oracle backend for real-time shift tracking and role-based access.",
-          "Built and optimized colakin.com, a 40+ page corporate website in Next.js, implementing custom on-page SEO, cookie consent, and analytics scripts.",
-          "Architected enterprise identity and authentication systems using Kong API Gateway, Keycloak, OAuth2, OIDC, JWT, and HashiCorp Vault.",
-          "Built centralized logging and health checks with the ELK Stack (Elasticsearch, Logstash, Kibana), Filebeat, and Uptime Kuma behind Nginx/Docker."
+          "**VitaliT (Flutter, iOS & Android):** Led backend and mobile architecture for a production fitness app with AI-powered meal recommendations, gamification, subscriptions, and payment processing; live in production for 1.5+ years",
+          "**ContractorSync (Flutter, FastAPI, Oracle):** Designed an enterprise workforce attendance platform with real-time shift tracking and role-based access for contractors, supervisors, and administrators",
+          "**Financial claims platform:** Led backend implementation and delivered the platform for production demonstration; integrated Xero for automated invoice processing with API sync and webhook-driven workflows",
+          "**Security:** Architected authentication and authorization with Kong, Keycloak, OAuth2, OIDC, JWT, and RBAC; managed secrets with HashiCorp Vault; implemented encrypted payload handling and secure data exchange",
+          "**Distributed systems:** Designed event-driven workflows with Kafka, RabbitMQ; optimized PostgreSQL, MySQL, and Oracle for transactional workloads",
+          "**Platform and DevOps:** Built ELK-based observability with Filebeat and Uptime Kuma; managed Docker, Docker Swarm, Nginx, and CI/CD pipelines",
+          "**Web:** Built the Next.js foundation of colakin.com, a 40+ page SEO-optimized site with cookie consent and Google Analytics",
+          "**Solution engineering:** Supported pre-sales technical discovery through requirements analysis, technical specifications, architecture evaluation, and implementation plans for client-facing proposals",
+          "**AI-assisted engineering:** Leveraged Claude, Google Antigravity, and related tools for implementation, debugging, refactoring, and testing; maintained reusable agent rules, skills, and Graphify codebase knowledge graphs to keep AI output consistent with existing architecture and reduce redundant context",
+          "**Leadership:** Led architecture decisions, conducted code reviews, and mentored junior developers"
         ]
       }
     ]
   },
   {
-    year: "2021 – 2022",
+    year: "Part-Time",
     works: [
       {
-        role: "Software Developer (Part-Time)",
+        role: "Software Developer",
         company: "Kasadsara Tech",
-        duration: "Part-Time (India)",
+        duration: "Part-Time",
+        location: "India",
         desc: [
-          "Developed backend APIs and Next.js frontend pages for internal and client-facing corporate setups.",
-          "Built an employee timesheet tracking system featuring a Kanban workflow for hour tracking and project allocation.",
-          "Refactored the official Kasadsara Tech company website, improving bundle sizes, loading speeds, and overall SEO performance."
+          "Developed backend APIs and Next.js frontend features for internal and client-facing systems",
+          "Built a User Timesheet Management System with a Kanban-style workflow for tracking hours and project allocation",
+          "Contributed to the website remodel, improving structure and performance"
         ]
       }
     ]

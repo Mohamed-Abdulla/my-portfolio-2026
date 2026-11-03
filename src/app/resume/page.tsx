@@ -1,157 +1,235 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { resumeInfo, experienceTimeline } from "../../data/portfolioData";
-import { Printer, Download, ArrowLeft, Mail, Phone, Briefcase, GraduationCap, Award, Settings } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import PrintButton from "../../components/ui/PrintButton";
+import {
+  Download,
+  ArrowLeft,
+  Mail,
+  Phone,
+  Globe,
+  ExternalLink,
+  Briefcase,
+  GraduationCap,
+  Award,
+  Sparkles,
+  Code2,
+  FolderGit2,
+  CheckCircle2,
+  Languages,
+} from "lucide-react";
+import { FaGithub, FaLinkedin, FaPenNib } from "react-icons/fa";
+
+function RenderBulletText({ text }: { text: string }) {
+  if (text.startsWith("**") && text.includes("**:")) {
+    const splitIndex = text.indexOf("**:", 2);
+    const prefix = text.slice(2, splitIndex + 1);
+    const rest = text.slice(splitIndex + 3);
+    return (
+      <span>
+        <strong className="font-bold text-white print:text-black">{prefix}</strong>
+        {rest}
+      </span>
+    );
+  }
+  if (text.startsWith("**") && text.includes("**")) {
+    const splitIndex = text.indexOf("**", 2);
+    const prefix = text.slice(2, splitIndex);
+    const rest = text.slice(splitIndex + 2);
+    return (
+      <span>
+        <strong className="font-bold text-white print:text-black">{prefix}</strong>
+        {rest}
+      </span>
+    );
+  }
+  return <span>{text}</span>;
+}
 
 export default function ResumePage() {
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
-    <div className="min-h-screen bg-[#080c14] text-slate-100 py-12 px-4 sm:px-6 print:bg-white print:text-black print:p-0">
+    <div className="min-h-screen bg-[#080c14] text-slate-100 py-10 px-4 sm:px-6 print:bg-white print:text-black print:p-0 print:m-0">
       {/* Floating Action Header (Hidden on Print) */}
-      <div className="max-w-4xl mx-auto mb-8 flex items-center justify-between no-print bg-[#0f1626]/80 backdrop-blur-md border border-card-border p-4 rounded-2xl sticky top-4 z-40">
+      <div className="max-w-4xl mx-auto mb-8 flex items-center justify-between no-print bg-[#0f1626]/90 backdrop-blur-md border border-card-border p-4 rounded-2xl sticky top-4 z-40 shadow-xl">
         <Link
           href="/"
-          className="flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-wider"
+          className="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white transition-colors uppercase tracking-wider"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Home
+          <ArrowLeft className="w-4 h-4 text-accent-teal" /> Back to Portfolio
         </Link>
         <div className="flex gap-2.5">
-          <button
-            onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-card-border hover:border-slate-800 text-slate-400 hover:text-white font-bold text-xs uppercase tracking-wider transition-all"
-          >
-            <Printer className="w-4 h-4" /> Print
-          </button>
+          <PrintButton />
           <a
             href="/assets/Mohamed-Abdulla-Resume.pdf"
             download="Mohamed-Abdulla-Resume.pdf"
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-primary-accent to-accent-teal hover:opacity-90 text-black font-extrabold text-xs uppercase tracking-wider transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-primary-accent to-accent-teal hover:opacity-90 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shadow-accent-teal/20"
           >
             <Download className="w-4 h-4" /> Download PDF
           </a>
         </div>
       </div>
 
-      {/* Main Resume Sheet Container */}
-      <div className="max-w-4xl mx-auto bg-[#0f1626] border border-card-border rounded-3xl p-8 sm:p-12 print:border-none print:p-0 print:bg-white print:text-black shadow-2xl print:shadow-none print-container">
-        {/* Header Name & Profile Details */}
-        <div className="border-b border-card-border/60 pb-8 mb-8 flex flex-col items-start text-left print:border-slate-300">
-          <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-white print:text-black mb-2">
+      {/* Main Resume Sheet Container (ModernCV Banking Style) */}
+      <main className="max-w-4xl mx-auto bg-[#0d1424] border border-card-border/80 rounded-3xl p-6 sm:p-12 print:border-none print:p-0 print:bg-white print:text-black shadow-2xl print:shadow-none print-container">
+        {/* ================= HEADER ================= */}
+        <header className="border-b border-card-border/70 pb-6 mb-7 text-center print:border-slate-300 print:pb-4 print:mb-5">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-white print:text-black mb-2">
             {resumeInfo.name}
           </h1>
-          <h2 className="text-lg font-bold font-display text-primary-accent mb-4">{resumeInfo.title}</h2>
 
-          {/* Quick contact rows */}
-          <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-300 print:text-slate-700">
-            <span className="flex items-center gap-1.5">
-              <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-              <a href={`mailto:${resumeInfo.email}`} className="hover:underline">
-                {resumeInfo.email}
-              </a>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-              <a href={`tel:${resumeInfo.phone}`} className="hover:underline">
-                {resumeInfo.phone}
-              </a>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <FaGithub className="w-4 h-4 text-slate-400 shrink-0" />
-              <a href={resumeInfo.github} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                GitHub
-              </a>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <FaLinkedin className="w-4 h-4 text-slate-400 shrink-0" />
-              <a href={resumeInfo.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                LinkedIn
-              </a>
-            </span>
+          <p className="text-sm sm:text-base font-bold text-accent-teal print:text-black mb-1">
+            {resumeInfo.title}
+          </p>
+
+          <p className="text-xs sm:text-[13px] text-slate-400 print:text-slate-700 font-medium mb-3.5">
+            {resumeInfo.subtitle}
+          </p>
+
+          {/* Contact Bar */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-300 print:text-slate-800">
+            <a
+              href={`mailto:${resumeInfo.email}`}
+              className="flex items-center gap-1 hover:text-primary-accent transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-slate-400 print:text-black" />
+              <span>{resumeInfo.email}</span>
+            </a>
+            <span className="text-slate-600 print:text-slate-400">·</span>
+            <a
+              href={`tel:${resumeInfo.phone}`}
+              className="flex items-center gap-1 hover:text-primary-accent transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-slate-400 print:text-black" />
+              <span>{resumeInfo.phone}</span>
+            </a>
+            <span className="text-slate-600 print:text-slate-400">·</span>
+            <a
+              href={resumeInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 hover:text-primary-accent transition-colors"
+            >
+              <FaGithub className="w-3.5 h-3.5 text-slate-400 print:text-black" />
+              <span>GitHub</span>
+            </a>
+            <span className="text-slate-600 print:text-slate-400">·</span>
+            <a
+              href={resumeInfo.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 hover:text-primary-accent transition-colors"
+            >
+              <FaLinkedin className="w-3.5 h-3.5 text-slate-400 print:text-black" />
+              <span>LinkedIn</span>
+            </a>
+            <span className="text-slate-600 print:text-slate-400">·</span>
+            <a
+              href={resumeInfo.hashnode}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 hover:text-primary-accent transition-colors"
+            >
+              <FaPenNib className="w-3.5 h-3.5 text-slate-400 print:text-black" />
+              <span>Hashnode</span>
+            </a>
+            <span className="text-slate-600 print:text-slate-400">·</span>
+            <a
+              href={resumeInfo.portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 hover:text-primary-accent transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5 text-slate-400 print:text-black" />
+              <span>Portfolio</span>
+            </a>
           </div>
-        </div>
 
-        {/* Profile Summary */}
-        <div className="mb-8 text-left">
-          <h3 className="text-base font-extrabold uppercase text-accent-teal tracking-wider mb-3 print:text-primary-accent border-b border-card-border/30 pb-1.5 print:border-slate-200">
-            Profile
-          </h3>
-          <p className="text-slate-300 print:text-slate-800 text-xs sm:text-sm leading-relaxed">
+          {/* Published Apps Sub-header */}
+          <div className="flex items-center justify-center gap-3 text-xs mt-3 pt-3 border-t border-card-border/30 print:border-slate-200">
+            {resumeInfo.publishedApps.map((app, idx) => (
+              <React.Fragment key={app.name}>
+                {idx > 0 && <span className="text-slate-600 print:text-slate-400">·</span>}
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-primary-accent hover:underline print:text-black"
+                >
+                  <span>{app.name}</span>
+                  <ExternalLink className="w-3 h-3 opacity-70" />
+                </a>
+              </React.Fragment>
+            ))}
+          </div>
+        </header>
+
+        {/* ================= 1. PROFILE ================= */}
+        <section className="mb-7 print:mb-5 print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-2.5 flex items-center gap-2">
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Profile
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed text-justify">
             {resumeInfo.profileSummary}
           </p>
-        </div>
+        </section>
 
-        {/* Grid Split for Skills and Education */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8 items-start">
-          {/* Areas of Expertise */}
-          <div className="md:col-span-7 text-left">
-            <h3 className="text-base font-extrabold uppercase text-accent-teal tracking-wider mb-4 print:text-primary-accent border-b border-card-border/30 pb-1.5 print:border-slate-200 flex items-center gap-2">
-              <Settings className="w-4.5 h-4.5" /> Areas of Expertise
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {resumeInfo.areasOfExpertise.map((area) => (
-                <span
-                  key={area}
-                  className="text-xs px-2.5 py-1.5 rounded-lg bg-slate-900 border border-card-border/80 text-slate-300 print:bg-slate-100 print:text-slate-800 print:border-slate-200 font-semibold"
-                >
-                  {area}
-                </span>
-              ))}
-            </div>
+        {/* ================= 2. SELECTED ENGINEERING HIGHLIGHTS ================= */}
+        <section className="mb-7 print:mb-5 print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-2.5 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Selected Engineering Highlights
+            </h2>
+          </div>
+          <ul className="list-disc pl-5 flex flex-col gap-1.5 text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed">
+            {resumeInfo.selectedHighlights.map((highlight, idx) => (
+              <li key={idx}>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ================= 3. PROFESSIONAL EXPERIENCE ================= */}
+        <section className="mb-7 print:mb-5">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-4 flex items-center gap-2">
+            <Briefcase className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Professional Experience
+            </h2>
           </div>
 
-          {/* Education */}
-          <div className="md:col-span-5 text-left">
-            <h3 className="text-base font-extrabold uppercase text-accent-teal tracking-wider mb-4 print:text-primary-accent border-b border-card-border/30 pb-1.5 print:border-slate-200 flex items-center gap-2">
-              <GraduationCap className="w-4.5 h-4.5" /> Education
-            </h3>
-            <div className="flex flex-col gap-4">
-              {resumeInfo.education.map((edu) => (
-                <div key={edu.degree} className="flex flex-col">
-                  <span className="text-xs font-bold text-white print:text-black">{edu.degree}</span>
-                  <span className="text-[11px] text-slate-400 print:text-slate-600 font-medium">
-                    {edu.institution} | {edu.duration}
-                  </span>
-                  <span className="text-[10px] text-accent-teal font-extrabold tracking-wide print:text-primary-accent uppercase mt-1">
-                    {edu.gpaOrGrade} | {edu.location}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Professional Experience timeline */}
-        <div className="mb-8 text-left">
-          <h3 className="text-base font-extrabold uppercase text-accent-teal tracking-wider mb-6 print:text-primary-accent border-b border-card-border/30 pb-1.5 print:border-slate-200 flex items-center gap-2">
-            <Briefcase className="w-4.5 h-4.5" /> Professional Experience
-          </h3>
-
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 print:gap-4">
             {experienceTimeline.map((exp) => {
               const work = exp.works[0];
               return (
-                <div key={exp.year} className="flex flex-col">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
+                <div key={work.company} className="flex flex-col print-page-break-avoid">
+                  {/* ModernCV Banking Row: Role / Location on left, Company / Dates on right */}
+                  <div className="flex flex-row justify-between items-baseline mb-2">
                     <div>
-                      <h4 className="text-sm sm:text-base font-bold text-white print:text-black font-display">
+                      <span className="text-sm sm:text-base font-bold text-white print:text-black">
                         {work.role}
-                      </h4>
-                      <span className="text-xs font-semibold text-slate-400 print:text-slate-600">{work.company}</span>
+                      </span>
+                      <span className="block text-xs italic text-slate-400 print:text-slate-700">
+                        {work.location}
+                      </span>
                     </div>
-                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-slate-900 border border-card-border text-accent-teal print:bg-slate-100 print:text-slate-800 print:border-slate-200 self-start sm:self-auto mt-1.5 sm:mt-0">
-                      {work.duration}
-                    </span>
+                    <div className="text-right">
+                      <span className="text-sm sm:text-base font-bold text-white print:text-black">
+                        {work.company}
+                      </span>
+                      <span className="block text-xs italic text-slate-400 print:text-slate-700">
+                        {work.duration}
+                      </span>
+                    </div>
                   </div>
-                  <ul className="list-disc pl-5 flex flex-col gap-2.5">
+
+                  <ul className="list-disc pl-5 flex flex-col gap-1.5 text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed">
                     {work.desc.map((bullet, idx) => (
-                      <li key={idx} className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed">
-                        {bullet}
+                      <li key={idx}>
+                        <RenderBulletText text={bullet} />
                       </li>
                     ))}
                   </ul>
@@ -159,50 +237,143 @@ export default function ResumePage() {
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* Independent Projects */}
-        <div className="mb-8 text-left">
-          <h3 className="text-base font-extrabold uppercase text-accent-teal tracking-wider mb-4 print:text-primary-accent border-b border-card-border/30 pb-1.5 print:border-slate-200 flex items-center gap-2">
-            <Settings className="w-4.5 h-4.5" /> Independent Project
-          </h3>
-          <div className="flex flex-col">
-            <h4 className="text-sm sm:text-base font-bold text-white print:text-black font-display mb-1">
-              AidMesh{" "}
-              <span className="text-xs font-medium text-slate-400 print:text-slate-600">
-                — Event-Driven Emergency Aid Coordination Platform
-              </span>
-            </h4>
-            <ul className="list-disc pl-5 flex flex-col gap-2">
-              <li className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed">
-                Designed a real-time emergency aid coordination system using event-driven microservices, built to handle
-                thousands of concurrent requests.
-              </li>
-              <li className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed">
-                Built microservices in Node.js/NestJS with async workflows via Kafka and RabbitMQ; API gateway and auth
-                via Keycloak and Kong.
-              </li>
-              <li className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed">
-                Architected the platform for scalability, fault tolerance, and production readiness.
-              </li>
-            </ul>
+        {/* ================= 4. INDEPENDENT PROJECTS ================= */}
+        <section className="mb-7 print:mb-5 print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-3 flex items-center gap-2">
+            <FolderGit2 className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Independent Projects
+            </h2>
           </div>
-        </div>
 
-        {/* Awards & Achievements */}
-        <div className="text-left">
-          <h3 className="text-base font-extrabold uppercase text-accent-teal tracking-wider mb-4 print:text-primary-accent border-b border-card-border/30 pb-1.5 print:border-slate-200 flex items-center gap-2">
-            <Award className="w-4.5 h-4.5" /> Awards & Achievements
-          </h3>
-          <ul className="list-disc pl-5 flex flex-col gap-2.5">
-            {resumeInfo.awards.map((award, idx) => (
-              <li key={idx} className="text-xs sm:text-sm text-slate-300 print:text-slate-800 leading-relaxed">
-                {award}
+          {resumeInfo.independentProjects.map((proj) => (
+            <div key={proj.title} className="flex flex-col">
+              <div className="flex flex-wrap items-baseline gap-2 mb-1.5">
+                <span className="text-sm sm:text-base font-bold text-white print:text-black">
+                  {proj.title}
+                </span>
+                <span className="text-xs sm:text-sm italic text-slate-400 print:text-slate-700">
+                  · {proj.subtitle}
+                </span>
+              </div>
+              <ul className="list-disc pl-5 flex flex-col gap-1.5 text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed">
+                {proj.bullets.map((b, idx) => (
+                  <li key={idx}>
+                    <RenderBulletText text={b} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+
+        {/* ================= 5. SKILLS ================= */}
+        <section className="mb-7 print:mb-5 print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-3 flex items-center gap-2">
+            <Code2 className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Skills
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-xs sm:text-sm print:grid-cols-2">
+            {resumeInfo.skillsCategories.map((group) => (
+              <div key={group.category} className="flex items-start gap-1.5 leading-relaxed">
+                <span className="text-slate-500 print:text-black shrink-0">•</span>
+                <p className="text-slate-300 print:text-black">
+                  <strong className="font-bold text-white print:text-black">{group.category}:</strong>{" "}
+                  {group.skills.join(", ")}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= 6. LICENSES & CERTIFICATIONS ================= */}
+        <section className="mb-7 print:mb-5 print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-3 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Licenses & Certifications
+            </h2>
+          </div>
+          <ul className="list-disc pl-5 flex flex-col gap-1.5 text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed">
+            {resumeInfo.certifications.map((cert, idx) => (
+              <li key={idx}>
+                <strong className="font-bold text-white print:text-black">{cert.title}</strong>{" "}
+                <span className="text-slate-400 print:text-slate-700">· {cert.issuer}</span>
               </li>
             ))}
           </ul>
-        </div>
-      </div>
+        </section>
+
+        {/* ================= 7. AWARDS & ACHIEVEMENTS ================= */}
+        <section className="mb-7 print:mb-5 print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-3 flex items-center gap-2">
+            <Award className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Awards & Achievements
+            </h2>
+          </div>
+          <ul className="list-disc pl-5 flex flex-col gap-1.5 text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed">
+            {resumeInfo.awards.map((award, idx) => (
+              <li key={idx}>
+                <RenderBulletText text={award} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ================= 8. EDUCATION ================= */}
+        <section className="mb-7 print:mb-5 print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-3 flex items-center gap-2">
+            <GraduationCap className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Education
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-3.5">
+            {resumeInfo.education.map((edu) => (
+              <div key={edu.degree} className="flex justify-between items-baseline text-xs sm:text-sm">
+                <div>
+                  <span className="font-bold text-white print:text-black block">
+                    {edu.degree}
+                  </span>
+                  <span className="italic text-slate-400 print:text-slate-700 block">
+                    {edu.location}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <span className="font-bold text-white print:text-black block">
+                    {edu.institution}
+                  </span>
+                  <span className="italic text-slate-400 print:text-slate-700 block">
+                    {edu.duration}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= 9. INTERESTS & LANGUAGES ================= */}
+        <section className="print-page-break-avoid">
+          <div className="border-b border-card-border/80 print:border-black pb-1 mb-3 flex items-center gap-2">
+            <Languages className="w-4 h-4 text-accent-teal print:hidden" />
+            <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-accent-teal print:text-black">
+              Interests & Languages
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-300 print:text-black leading-relaxed">
+            {resumeInfo.interests.join(" · ")}{" "}
+            <span className="mx-2 text-slate-600 print:text-slate-400">|</span>{" "}
+            {resumeInfo.languages.join(" · ")}
+          </p>
+        </section>
+      </main>
     </div>
   );
 }

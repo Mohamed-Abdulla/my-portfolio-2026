@@ -125,9 +125,15 @@ body {
 
 /* Print styles for /resume path */
 @media print {
+  @page {
+    margin: 12mm 14mm;
+    size: A4 portrait;
+  }
+
   body {
-    background: white !important;
-    color: black !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
   }
   
   .no-print {
@@ -136,9 +142,29 @@ body {
   
   .print-container {
     width: 100% !important;
+    max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     box-shadow: none !important;
     border: none !important;
+    background: transparent !important;
+    color: #000000 !important;
+  }
+
+  .print-container * {
+    color: #000000 !important;
+    border-color: #cbd5e1 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-page-break-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
   }
 }

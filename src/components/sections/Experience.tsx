@@ -106,7 +106,25 @@ export default function Experience() {
                             className="flex gap-3 text-slate-300 text-xs sm:text-sm leading-relaxed"
                           >
                             <CheckCircle2 className="w-5 h-5 text-accent-teal shrink-0 mt-0.5" />
-                            <span>{bullet}</span>
+                            <span>
+                              {bullet.startsWith("**") && bullet.includes("**:") ? (
+                                <>
+                                  <strong className="text-white font-semibold">
+                                    {bullet.slice(2, bullet.indexOf("**:", 2) + 1)}
+                                  </strong>
+                                  {bullet.slice(bullet.indexOf("**:", 2) + 3)}
+                                </>
+                              ) : bullet.startsWith("**") && bullet.includes("**") ? (
+                                <>
+                                  <strong className="text-white font-semibold">
+                                    {bullet.slice(2, bullet.indexOf("**", 2))}
+                                  </strong>
+                                  {bullet.slice(bullet.indexOf("**", 2) + 2)}
+                                </>
+                              ) : (
+                                bullet
+                              )}
+                            </span>
                           </motion.li>
                         ))}
                       </ul>
