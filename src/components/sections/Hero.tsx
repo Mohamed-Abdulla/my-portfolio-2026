@@ -124,10 +124,12 @@ export default function Hero() {
             variants={itemVariants}
             className="text-slate-400 font-sans max-w-xl text-base sm:text-[15px] mb-8 leading-relaxed"
           >
-            I take products from early discovery and architecture to production—covering backend
-            APIs, Flutter apps, zero-trust IAM, and monitoring. I use Claude and Google Antigravity
-            with custom rules and codebase graphs to ship faster, while reviewing every change
-            myself for security and reliability.
+            <span className="text-slate-200 font-semibold">
+              Most engineers own a ticket. I own the whole system.
+            </span>{" "}
+            Backend, mobile, cloud infra, auth, and uptime—4 years remote for an Australian tech
+            company, with apps serving 4,000+ users, Kafka pipelines tested at 40,000
+            events/sec, and AI-assisted workflows to ship faster without cutting corners.
           </motion.p>
 
           {/* Action Buttons */}
