@@ -124,10 +124,10 @@ export default function Hero() {
             variants={itemVariants}
             className="text-slate-400 font-sans max-w-xl text-base sm:text-[15px] mb-8 leading-relaxed"
           >
-            Single-person end-to-end ownership from pre-sales discovery and system architecture to
-            full-stack &amp; mobile delivery, zero-trust IAM/security, and production observability
-            — paired with AI-native workflows (Claude, Google Antigravity, reusable agent
-            rules/skills, and Graphify) to ship resilient platforms at high velocity.
+            I take products from early discovery and architecture to production—covering backend
+            APIs, Flutter apps, zero-trust IAM, and monitoring. I use Claude and Google Antigravity
+            with custom rules and codebase graphs to ship faster, while reviewing every change
+            myself for security and reliability.
           </motion.p>
 
           {/* Action Buttons */}

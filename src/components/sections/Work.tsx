@@ -22,7 +22,7 @@ const featuredCaseStudies: CaseStudy[] = [
     metric: "3 Weeks · Multi-Cloud",
     domain: "Platform Engineering & IaC",
     summary:
-      "Multi-cloud provisioning and deployment orchestration platform automating AWS Organizations and Oracle Cloud Infrastructure (OCI) environments.",
+      "Built in 3 weeks to automate AWS Organization provisioning with Terraform and harden OCI Ubuntu VMs with isolated per-project user namespaces.",
     architecture: [
       "Provisioned AWS Orgs, IAM boundaries, and hardened OCI VMs via modular Terraform pipelines",
       "Secured secrets and runtime credentials with HashiCorp Vault and AWS Secrets Manager",

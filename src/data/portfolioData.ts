@@ -85,7 +85,7 @@ export const resumeInfo: IResumeData = {
   title: "Full Stack Software Engineer · Product Reliability & End-to-End Delivery",
   subtitle: "4 Years Remote (Australian Company) · Client-Facing Ownership · Production Systems",
   profileSummary:
-    "Full Stack Software Engineer with 4 years of remote experience at an Australian technology company, owning production systems end-to-end across backend and API architecture, identity and access management, event-driven services, observability, incident response, cross-platform mobile apps, and cross-timezone asynchronous client collaboration. Pairs deep full-stack fundamentals with AI-native engineering workflows (Claude, Google Antigravity, reusable agent rules and skills, Graphify) validated rigorously against architecture, security, and maintainability standards.",
+    "Full Stack Software Engineer with 4 years of remote experience at an Australian technology company, owning production systems across backend APIs, identity and access management, event-driven services, observability, incident response, and cross-platform mobile apps. I use Claude and Google Antigravity daily with custom agent rules, skills, and Graphify codebase graphs to ship faster, while reviewing every AI-generated change against real architecture, security, and maintainability standards.",
   email: "abdabdulla78@gmail.com",
   phone: "+91-6382344165",
   github: "https://github.com/Mohamed-Abdulla",
@@ -191,7 +191,7 @@ export const resumeInfo: IResumeData = {
       title: "Wattflow",
       subtitle: "High-Throughput Energy Processing & BFF Platform",
       bullets: [
-        "Engineered an energy consumption processing system using Spring Boot, Apache Kafka, Kong API Gateway, Keycloak + Redis Web BFF, gRPC, and a Swagger developer portal paired with Next.js Web and Flutter clients.",
+        "Engineered an energy consumption processing system using Spring Boot, Apache Kafka, Kong API Gateway, Keycloak + Redis Web BFF, gRPC, and a Swagger developer portal with Next.js Web and Flutter clients.",
         "Load-tested Kafka-based streaming workflows and achieved a measured throughput of 40,000 records per second.",
       ],
     },
@@ -199,7 +199,7 @@ export const resumeInfo: IResumeData = {
       title: "AI-Native Media & Studio Pipeline",
       subtitle: "claude-faceless-shorts-creator · Automated Video Studio",
       bullets: [
-        "Built an end-to-end automated video creation studio using Remotion TSX, Edge-TTS neural voices, and a Vite + React Studio UI orchestrated with agentic workflows.",
+        "Built an automated video creation studio using Remotion TSX, Edge-TTS neural voices, and a Vite + React Studio UI driven by agentic workflows.",
       ],
     },
   ],
