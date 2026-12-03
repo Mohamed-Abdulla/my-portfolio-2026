@@ -26,30 +26,37 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mohamedabdulla.vercel.app"),
   title: {
-    default: "Mohamed Abdulla | Full Stack & Systems Architect",
+    default: "Mohamed Abdulla | Full Stack Software Engineer · Product Reliability & End-to-End Delivery",
     template: "%s | Mohamed Abdulla",
   },
   description:
-    "Portfolio of Mohamed Abdulla, Full Stack Software Engineer specializing in production-grade distributed systems, event-driven services (Kafka/RabbitMQ), custom identity (Keycloak/Kong), and Flutter mobile apps.",
+    "Full Stack Software Engineer with 4 years of remote experience (Australian company) owning production systems end to end: TypeScript, Python, FastAPI, NestJS, Next.js, Flutter, Terraform, AWS, OCI, Kong, Keycloak, and ELK observability.",
   icons: {
-    icon: "/assets/abd-hoodie.jpeg",
-    shortcut: "/assets/abd-hoodie.jpeg",
-    apple: "/assets/abd-hoodie.jpeg",
+    icon: "/assets/abd-desk-3d.jpg",
+    shortcut: "/assets/abd-desk-3d.jpg",
+    apple: "/assets/abd-desk-3d.jpg",
   },
   keywords: [
     "Mohamed Abdulla",
     "Full Stack Software Engineer",
-    "Systems Architect",
-    "Distributed Systems",
-    "Kafka Event-Driven",
+    "Product Reliability Engineer",
+    "Forward Deployed Engineer",
+    "Remote Software Engineer",
+    "TypeScript",
+    "Python",
     "FastAPI",
     "NestJS",
-    "Flutter Mobile Engineer",
-    "Docker Swarm",
-    "Keycloak IAM",
+    "Next.js",
+    "Flutter",
+    "Terraform",
+    "AWS",
+    "Oracle Cloud Infrastructure",
+    "Kafka",
+    "Keycloak",
     "Kong Gateway",
-    "Next.js Developer",
-    "DevOps Engineer",
+    "ELK Stack",
+    "Uptime Kuma",
+    "AI-Native Engineering",
   ],
   authors: [{ name: "Mohamed Abdulla", url: "https://github.com/Mohamed-Abdulla" }],
   creator: "Mohamed Abdulla",
@@ -68,17 +75,17 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Mohamed Abdulla | Full Stack & Systems Architect",
+    title: "Mohamed Abdulla | Full Stack Software Engineer · Product Reliability",
     description:
-      "Production-grade distributed systems, event-driven architectures, and high-performance mobile applications.",
-    url: "https://mohamed-abdulla.dev",
+      "4 Years Full-Time Remote (Australian Company). End-to-end ownership from architecture & zero-trust IAM to multi-cloud IaC, Flutter mobile apps, and production reliability.",
+    url: "https://mohamedabdulla.vercel.app",
     siteName: "Mohamed Abdulla Portfolio",
     images: [
       {
-        url: "/assets/abd-hoodie.jpeg",
-        width: 600,
-        height: 600,
-        alt: "Mohamed Abdulla Profile Image",
+        url: "/assets/abd-desk-3d.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "Mohamed Abdulla — Full Stack Software Engineer",
       },
     ],
     type: "website",
@@ -86,10 +93,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Abdulla | Full Stack & Systems Architect",
+    title: "Mohamed Abdulla | Full Stack Software Engineer · Product Reliability",
     description:
-      "Production-grade distributed systems, event-driven architectures, and high-performance mobile applications.",
-    images: ["/assets/abd-hoodie.jpeg"],
+      "4 Years Full-Time Remote (Australian Company). TypeScript, Python, FastAPI, NestJS, Next.js, Flutter, Terraform, Kong/Keycloak, and AI-native engineering.",
+    images: ["/assets/abd-desk-3d.jpg"],
   },
 };
 
@@ -109,6 +116,38 @@ export default function RootLayout({
         suppressHydrationWarning
         className="bg-background text-foreground min-h-screen flex flex-col font-sans select-none antialiased"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Mohamed Abdulla",
+              jobTitle: "Full Stack Software Engineer",
+              url: "https://mohamedabdulla.vercel.app",
+              sameAs: [
+                "https://github.com/Mohamed-Abdulla",
+                "https://www.linkedin.com/in/mohamed-abdulla-a4084922a/",
+                "https://mohamed786.hashnode.dev/",
+              ],
+              knowsAbout: [
+                "TypeScript",
+                "Python",
+                "FastAPI",
+                "NestJS",
+                "Next.js",
+                "Flutter",
+                "Terraform",
+                "AWS",
+                "Oracle Cloud Infrastructure",
+                "Apache Kafka",
+                "Keycloak",
+                "Kong API Gateway",
+                "ELK Stack",
+              ],
+            }),
+          }}
+        />
         {children}
       </body>
     </html>

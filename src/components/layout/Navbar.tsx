@@ -84,7 +84,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? "py-4 bg-[#080c14]/80 backdrop-blur-md border-b border-card-border" : "py-6 bg-transparent"
+        scrolled ? "py-4 bg-[#090C10]/80 backdrop-blur-md border-b border-card-border" : "py-6 bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
@@ -174,7 +174,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden fixed inset-x-0 top-18.25 bottom-0 bg-[#080c14]/95 backdrop-blur-lg border-t border-card-border z-40 flex flex-col justify-between p-8"
+            className="md:hidden fixed inset-x-0 top-18.25 bottom-0 bg-[#090C10]/95 backdrop-blur-lg border-t border-card-border z-40 flex flex-col justify-between p-8"
           >
             <nav className="flex flex-col gap-6">
               <ul className="flex flex-col gap-5">

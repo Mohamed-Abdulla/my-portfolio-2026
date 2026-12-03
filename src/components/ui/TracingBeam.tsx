@@ -75,7 +75,7 @@ export const TracingBeam = ({
               backgroundColor: useTransform(
                 scrollYProgress,
                 [0, 1],
-                ["#8b5cf6", "#06b6d4"]
+                ["#10B981", "#F59E0B"]
               ),
             }}
             className="h-2 w-2 rounded-full bg-primary-accent"
@@ -116,10 +116,10 @@ export const TracingBeam = ({
               x2="0"
               y2={svgHeight}
             >
-              <stop stopColor="#8b5cf6" stopOpacity="0" />
-              <stop stopColor="#8b5cf6" offset="0.3" />
-              <stop stopColor="#06b6d4" offset="0.8" />
-              <stop stopColor="#06b6d4" offset="1" />
+              <stop stopColor="#10B981" stopOpacity="0" />
+              <stop stopColor="#10B981" offset="0.3" />
+              <stop stopColor="#F59E0B" offset="0.8" />
+              <stop stopColor="#F59E0B" offset="1" />
             </linearGradient>
           </defs>
         </svg>

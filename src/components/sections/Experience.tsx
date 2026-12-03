@@ -4,21 +4,22 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TracingBeam } from "../ui/TracingBeam";
 import { experienceTimeline } from "../../data/portfolioData";
-import { Calendar, Building, CheckCircle2 } from "lucide-react";
+import { Calendar, Building, CheckCircle2, MapPin } from "lucide-react";
 
 export default function Experience() {
   const [activeExp, setActiveExp] = useState<number>(0);
 
   return (
-    <section id="experience" className="py-24 relative bg-[#080c14] border-t border-card-border/30 overflow-hidden">
-      <div className="glow-spotlight top-1/3 -right-40 bg-accent-teal/10" />
+    <section id="experience" className="py-24 relative bg-[#090C10] border-t border-card-border/30 overflow-hidden">
+      <div className="glow-spotlight top-1/3 -right-40 bg-emerald-500/10" />
+      <div className="glow-spotlight bottom-1/4 -left-40 bg-amber-500/5" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Title */}
         <div className="flex flex-col items-center text-center mb-16">
-          <span className="text-xs font-bold tracking-widest text-primary-accent uppercase mb-3">Timeline</span>
+          <span className="text-xs font-bold tracking-widest text-emerald-400 uppercase mb-3">Timeline</span>
           <h2 className="text-3xl sm:text-4xl font-bold font-display">
-            Professional <span className="text-gradient-blue-teal">Journey & Experience</span>
+            Professional <span className="text-gradient-blue-teal">Journey &amp; Experience</span>
           </h2>
         </div>
 
@@ -34,9 +35,9 @@ export default function Experience() {
                   <button
                     key={exp.year}
                     onClick={() => setActiveExp(idx)}
-                    className={`shrink-0 md:w-full flex flex-col items-start p-5 rounded-2xl glass-panel border transition-all text-left group relative ${
+                    className={`shrink-0 md:w-full flex flex-col items-start p-5 rounded-2xl glass-panel border transition-all text-left group relative cursor-pointer ${
                       isActive
-                        ? "border-primary-accent/40 bg-slate-900/60 shadow-lg shadow-primary-accent/5"
+                        ? "border-emerald-500/40 bg-[#0d121a]/80 shadow-lg shadow-emerald-500/5"
                         : "border-card-border hover:border-slate-700/60"
                     }`}
                   >
@@ -44,18 +45,18 @@ export default function Experience() {
                     {isActive && (
                       <motion.div
                         layoutId="timelineActiveBar"
-                        className="absolute left-0 top-0 md:top-1/4 bottom-0 md:bottom-auto md:w-1.5 md:h-1/2 w-full h-1 bg-linear-to-b from-primary-accent to-accent-teal rounded-r"
+                        className="absolute left-0 top-0 md:top-1/4 bottom-0 md:bottom-auto md:w-1.5 md:h-1/2 w-full h-1 bg-linear-to-b from-emerald-400 to-amber-400 rounded-r"
                       />
                     )}
 
                     <span
                       className={`text-[10px] font-bold uppercase tracking-wider mb-1.5 ${
-                        isActive ? "text-accent-teal" : "text-slate-500"
+                        isActive ? "text-amber-400" : "text-slate-500"
                       }`}
                     >
                       {exp.year}
                     </span>
-                    <span className="text-sm sm:text-base font-extrabold text-white group-hover:text-primary-accent transition-colors font-display mb-1 flex items-center gap-1.5">
+                    <span className="text-sm sm:text-base font-extrabold text-white group-hover:text-emerald-400 transition-colors font-display mb-1 flex items-center gap-1.5">
                       <Building className="w-4 h-4 text-slate-400" />
                       {work.company}
                     </span>
@@ -84,12 +85,20 @@ export default function Experience() {
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-card-border/60 pb-6 mb-6">
                         <div>
                           <h3 className="text-lg sm:text-xl font-bold font-display text-white mb-1.5">{work.role}</h3>
-                          <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-400">
-                            <Building className="w-4 h-4 text-primary-accent" />
-                            <span className="font-semibold text-slate-300">{work.company}</span>
+                          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-400">
+                            <span className="flex items-center gap-1.5">
+                              <Building className="w-4 h-4 text-emerald-400" />
+                              <span className="font-semibold text-slate-300">{work.company}</span>
+                            </span>
+                            {work.location && (
+                              <span className="flex items-center gap-1 text-xs text-slate-400">
+                                <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                                {work.location}
+                              </span>
+                            )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-card-border text-[11px] font-semibold text-accent-teal tracking-wide self-start sm:self-auto">
+                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0d121a] border border-card-border text-[11px] font-semibold text-amber-400 tracking-wide self-start sm:self-auto">
                           <Calendar className="w-3.5 h-3.5" />
                           {work.duration}
                         </div>
@@ -101,11 +110,11 @@ export default function Experience() {
                           <motion.li
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: bIdx * 0.1 }}
+                            transition={{ delay: bIdx * 0.06 }}
                             key={bIdx}
                             className="flex gap-3 text-slate-300 text-xs sm:text-sm leading-relaxed"
                           >
-                            <CheckCircle2 className="w-5 h-5 text-accent-teal shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                             <span>
                               {bullet.startsWith("**") && bullet.includes("**:") ? (
                                 <>

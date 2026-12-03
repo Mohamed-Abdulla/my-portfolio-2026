@@ -9,8 +9,8 @@ const WaveGridShader = {
   uniforms: {
     uTime: { value: 0 },
     uMouse: { value: new THREE.Vector2(0, 0) },
-    uColor: { value: new THREE.Color("#8b5cf6") }, // Base primary (Electric Violet)
-    uAccentColor: { value: new THREE.Color("#06b6d4") }, // Accent secondary (Cyber Cyan)
+    uColor: { value: new THREE.Color("#10B981") }, // Base primary (Crisp Emerald)
+    uAccentColor: { value: new THREE.Color("#F59E0B") }, // Accent secondary (Warm Amber/Gold)
   },
   vertexShader: `
     uniform float uTime;
@@ -117,8 +117,8 @@ export default function WavingGrid() {
         className="absolute inset-0 z-1 pointer-events-none opacity-[0.04]"
         style={{
           backgroundImage: `
-            linear-gradient(to right, #8b5cf6 1px, transparent 1px),
-            linear-gradient(to bottom, #8b5cf6 1px, transparent 1px)
+            linear-gradient(to right, #10B981 1px, transparent 1px),
+            linear-gradient(to bottom, #10B981 1px, transparent 1px)
           `,
           backgroundSize: "40px 40px",
         }}
@@ -133,7 +133,7 @@ export default function WavingGrid() {
       </Canvas>
 
       {/* Soft gradient bottom fog overlay to fade the grid out */}
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-[#080c14] to-transparent pointer-events-none z-1" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-[#090C10] to-transparent pointer-events-none z-1" />
     </div>
   );
 }

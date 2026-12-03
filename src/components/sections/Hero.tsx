@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, FileText, Briefcase, Cpu, Database, Network } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowRight, FileText, Briefcase } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FlipWords } from "../ui/FlipWords";
 import dynamic from "next/dynamic";
@@ -17,32 +17,56 @@ export default function Hero() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
+        staggerChildren: 0.12,
+        delayChildren: 0.15,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 25 },
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { type: "spring" as const, stiffness: 100, damping: 15 },
+      transition: { type: "spring" as const, stiffness: 100, damping: 16 },
     },
+  };
+
+  // Interactive 3D mouse-tilt state for the desk artwork card
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+
+  const springConfig = { stiffness: 220, damping: 24, mass: 0.6 };
+  const smoothX = useSpring(pointerX, springConfig);
+  const smoothY = useSpring(pointerY, springConfig);
+
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    pointerX.set(x);
+    pointerY.set(y);
+  };
+
+  const handlePointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-28 pb-20 overflow-hidden bg-[#080c14]"
+      className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-[#090C10]"
     >
-      {/* 3D WebGL Waving Wireframe Grid Backdrop (Killer interactive feature) */}
+      {/* 3D WebGL Waving Wireframe Grid Backdrop */}
       <WavingGrid />
 
       {/* Faded Background Spotlights */}
-      <div className="glow-spotlight -top-20 -left-20 bg-primary/20 z-0 pointer-events-none" />
-      <div className="glow-spotlight top-1/2 -right-40 bg-secondary/15 z-0 pointer-events-none" />
+      <div className="glow-spotlight -top-20 -left-20 bg-primary/15 z-0 pointer-events-none" />
+      <div className="glow-spotlight top-1/2 -right-40 bg-secondary/10 z-0 pointer-events-none" />
 
       {/* Main Grid Content */}
       <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
@@ -53,44 +77,57 @@ export default function Hero() {
           animate="visible"
           className="lg:col-span-7 flex flex-col items-start text-left"
         >
-          {/* Wave Badge */}
+          {/* Experience Badge */}
           <motion.div
             variants={itemVariants}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-card-border mb-6 text-[10px] sm:text-xs font-semibold text-secondary tracking-wide uppercase"
+            className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border-card-border mb-6 text-[10px] sm:text-xs font-semibold text-primary tracking-wide uppercase"
           >
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            Available for Projects & Architecture Consultations
+            4 Years Remote (Australian Company) · Production Systems
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-display leading-[1.05] mb-6"
+            className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-display leading-[1.05] mb-3"
           >
-            Hello, I am <br />
             <span className="text-gradient-blue-teal">Mohamed Abdulla</span>
           </motion.h1>
 
+          <motion.p
+            variants={itemVariants}
+            className="text-sm sm:text-base font-semibold text-secondary/90 font-mono tracking-wide mb-5"
+          >
+            Full Stack Software Engineer · Product Reliability &amp; End-to-End Delivery
+          </motion.p>
+
           <motion.h2
             variants={itemVariants}
-            className="text-lg sm:text-xl font-semibold text-slate-300 font-display mb-6 flex flex-wrap items-center gap-x-1.5 gap-y-1"
+            className="text-lg sm:text-xl font-semibold text-slate-200 font-display mb-5 flex flex-wrap items-center gap-x-1.5 gap-y-1"
           >
             <Briefcase className="w-5 h-5 text-primary shrink-0" />
-            <span>Building</span>
+            <span>Architecting</span>
             <FlipWords
-              words={["Distributed Systems", "Event-Driven APIs", "Cloud Orchestration", "Flutter Mobile Apps"]}
+              words={[
+                "Cloud Automation",
+                "Distributed Systems",
+                "Product Reliability",
+                "AI-Native Engineering",
+              ]}
+              className="text-primary"
             />
           </motion.h2>
 
           <motion.p
             variants={itemVariants}
-            className="text-slate-400 font-sans max-w-xl text-base sm:text-md mb-8 leading-relaxed"
+            className="text-slate-400 font-sans max-w-xl text-base sm:text-[15px] mb-8 leading-relaxed"
           >
-            Specializing in high-performance distributed systems, event-driven backends (Kafka/RabbitMQ), and custom
-            identity systems (Keycloak/Kong). I also design and ship production mobile platforms in Flutter and web
-            applications in Next.js.
+            Single-person end-to-end ownership from pre-sales discovery and system architecture to
+            full-stack &amp; mobile delivery, zero-trust IAM/security, and production observability
+            — paired with AI-native workflows (Claude, Google Antigravity, reusable agent
+            rules/skills, and Graphify) to ship resilient platforms at high velocity.
           </motion.p>
 
           {/* Action Buttons */}
@@ -103,9 +140,9 @@ export default function Hero() {
             </Link>
             <Link
               href="/resume"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-xl glass-panel border-card-border hover:border-secondary/50 hover:bg-slate-900/50 text-slate-200 font-bold text-sm tracking-wide transition-all w-full sm:w-auto justify-center"
+              className="flex items-center gap-2 px-6 py-3.5 rounded-xl glass-panel border-card-border hover:border-secondary/50 hover:bg-slate-900/60 text-slate-200 font-bold text-sm tracking-wide transition-all w-full sm:w-auto justify-center"
             >
-              View Resume <FileText className="w-4 h-4" />
+              View Resume <FileText className="w-4 h-4 text-secondary" />
             </Link>
           </motion.div>
 
@@ -132,73 +169,52 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right Column: Holographic Systems HUD Frame */}
-        <div className="lg:col-span-5 flex justify-center items-center relative mt-10 lg:mt-0">
-          {/* Systems Telemetry Frame HUD Box */}
+        {/* Right Column: Interactive 3D Mouse-Tilt Desk Artwork Frame */}
+        <div
+          className="lg:col-span-5 flex justify-center items-center relative mt-10 lg:mt-0"
+          style={{ perspective: 1000 }}
+        >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, type: "spring" }}
-            className="relative w-72 h-72 sm:w-95 sm:h-95 rounded-3xl flex items-center justify-center bg-slate-950/70 border border-card-border p-4.5 sm:p-6 shadow-2xl overflow-hidden"
+            transition={{ duration: 0.75, type: "spring" }}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+            style={{
+              rotateX,
+              rotateY,
+              transformStyle: "preserve-3d",
+            }}
+            className="relative w-76 h-76 sm:w-96 sm:h-96 rounded-3xl flex items-center justify-center bg-[#090C10]/85 border border-card-border p-3.5 sm:p-4 shadow-2xl shadow-primary/10 cursor-pointer will-change-transform"
           >
-            {/* HUD Corner Ticks */}
-            <div className="absolute top-3 left-3 w-5 h-5 border-t border-l border-primary rounded-tl" />
-            <div className="absolute top-3 right-3 w-5 h-5 border-t border-r border-primary rounded-tr" />
-            <div className="absolute bottom-3 left-3 w-5 h-5 border-b border-l border-primary rounded-bl" />
-            <div className="absolute bottom-3 right-3 w-5 h-5 border-b border-r border-primary rounded-br" />
+            {/* Minimal HUD Corner Ticks in Emerald & Amber */}
+            <div className="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-primary/80 rounded-tl pointer-events-none" />
+            <div className="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-secondary/80 rounded-tr pointer-events-none" />
+            <div className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-secondary/80 rounded-bl pointer-events-none" />
+            <div className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-primary/80 rounded-br pointer-events-none" />
 
-            {/* Simulated Scanner Sweep bar */}
-            <motion.div
-              animate={{ top: ["8%", "90%", "8%"] }}
-              transition={{ repeat: Infinity, duration: 4.5, ease: "linear" }}
-              className="absolute inset-x-6 h-[1.5px] bg-linear-to-r from-transparent via-secondary to-transparent z-20 opacity-50 pointer-events-none"
-            />
-
-            {/* Monospace telemetry data */}
-            <div className="absolute top-4 left-6 text-[8px] sm:text-[9px] text-slate-500 font-mono uppercase tracking-widest hidden xs:block">
-              SYSTEM // ARCH_v2.0
-            </div>
-            <div className="absolute top-4 right-6 text-[8px] sm:text-[9px] text-secondary font-mono tracking-widest  items-center gap-1.5 hidden xs:block">
+            {/* Subtle top-right live indicator outside image frame */}
+            <div className="absolute -top-3 right-6 px-2.5 py-0.5 rounded-full bg-[#090C10] border border-primary/30 text-[9px] text-primary font-mono tracking-widest flex items-center gap-1.5 shadow-md pointer-events-none">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-secondary"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
               </span>
-              LIVE_NODE_0
+              PROD_DESK
             </div>
 
-            <div className="absolute bottom-4 left-6 text-[8px] sm:text-[9px] text-slate-500 font-mono tracking-wide hidden xs:block">
-              LOC: 12.9716 N // 77.5946 E
-            </div>
-            <div className="absolute bottom-4 right-6 text-[8px] sm:text-[9px] text-slate-500 font-mono tracking-wide hidden xs:block">
-              NET_IO: 8ms
-            </div>
-
-            {/* Avatar inside a subframe container */}
-            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-card-border/60 shadow-xl flex items-center justify-center bg-slate-900/30">
-              {/* Dotted vector matrix background */}
-              <div
-                className="absolute inset-0 z-0 pointer-events-none opacity-20"
-                style={{
-                  backgroundImage: `radial-gradient(rgba(139, 92, 246, 0.4) 1px, transparent 1px)`,
-                  backgroundSize: "16px 16px",
-                }}
-              />
-
+            {/* Crisp unobstructed 3D desk artwork container */}
+            <div
+              className="relative w-full h-full rounded-2xl overflow-hidden border border-card-border/70 shadow-inner bg-[#090C10]"
+              style={{ transform: "translateZ(18px)" }}
+            >
               <img
-                src="/assets/abd-hoodie.jpeg"
-                alt="Mohamed Abdulla"
-                className="w-full h-full object-cover z-1 transition-all duration-700 opacity-90 hover:opacity-100"
+                src="/assets/abd-desk-3d.jpg"
+                alt="Mohamed Abdulla 3D engineering workspace with books, laptop, and coffee mug"
+                className="w-full h-full object-cover object-center select-none"
+                draggable={false}
               />
-
-              {/* HUD telemetric overlays inside image */}
-              <div className="absolute bottom-3 left-3 z-10 px-2 py-1 rounded bg-slate-950/80 border border-card-border flex items-center gap-1 text-[8px] text-slate-300 font-mono">
-                <Cpu className="w-3 h-3 text-primary animate-pulse" />
-                <span>NEST_SYS</span>
-              </div>
-              <div className="absolute bottom-3 right-3 z-10 px-2 py-1 rounded bg-slate-950/80 border border-card-border flex items-center gap-1 text-[8px] text-slate-300 font-mono">
-                <Database className="w-3 h-3 text-secondary animate-pulse" />
-                <span>KAFKA_IO</span>
-              </div>
+              {/* Subtle vignette along bottom edge only */}
+              <div className="absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-[#090C10]/60 to-transparent pointer-events-none" />
             </div>
           </motion.div>
         </div>

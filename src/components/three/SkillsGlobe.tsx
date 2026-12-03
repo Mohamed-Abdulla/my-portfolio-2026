@@ -27,8 +27,8 @@ function Word({ children, position, color, icon }: WordProps) {
       <div
         className={`px-3 py-2.5 rounded-xl border font-mono text-[10px] sm:text-xs font-bold tracking-wide whitespace-nowrap pointer-events-auto transition-all duration-300 flex flex-col items-center gap-2 ${
           hovered
-            ? "bg-[#06b6d4] border-[#06b6d4] text-slate-950 scale-110 shadow-lg shadow-[#06b6d4]/30"
-            : "bg-[#0f1626]/90 border-[#1e293b] shadow-md shadow-black/10"
+            ? "bg-[#10B981] border-[#10B981] text-slate-950 scale-110 shadow-lg shadow-[#10B981]/30"
+            : "bg-[#0d121a]/90 border-[#1e293b] shadow-md shadow-black/10"
         }`}
         style={{
           color: hovered ? "#020617" : color,
@@ -72,12 +72,12 @@ function Cloud({ count }: { count: number }) {
       let color = "#cbd5e1"; // Default Slate 300
       const skill = targetSkills[i];
       if (skill.category === "frontend")
-        color = "#60a5fa"; // Light Blue
+        color = "#34d399"; // Mint Emerald
       else if (skill.category === "backend")
-        color = "#c084fc"; // Light Purple
+        color = "#F59E0B"; // Warm Amber/Gold
       else if (skill.category === "devops")
-        color = "#f43f5e"; // Rose
-      else if (skill.category === "database") color = "#34d399"; // Emerald
+        color = "#fbbf24"; // Gold
+      else if (skill.category === "database") color = "#10B981"; // Crisp Emerald
 
       list.push([new THREE.Vector3(x * 5, y * 5, z * 5), skill.name, color, skill.icon]);
     }

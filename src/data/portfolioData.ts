@@ -82,44 +82,35 @@ export interface IResumeData {
 
 export const resumeInfo: IResumeData = {
   name: "Mohamed Abdulla",
-  title: "Full Stack Software Engineer · AI-Native Engineering",
-  subtitle: "4 Years Remote · Technical Solution Design to Production Delivery · App Store & Google Play Published",
-  profileSummary: 
-    "Full Stack Software Engineer with 4 years of experience designing, securing, and operating production systems for thousands of active users. Owns solutions end to end: backend and API architecture, identity and access management, event-driven services, observability, enterprise integrations, and cross-platform mobile apps. Pairs deep full stack fundamentals with AI-native workflows (agentic coding, context engineering, reusable agent rules and skills) to deliver faster, while validating every AI-generated change against architecture, security, and maintainability standards. Also translates business requirements into technical specifications and implementation plans, and mentors engineers through code reviews.",
+  title: "Full Stack Software Engineer · Product Reliability & End-to-End Delivery",
+  subtitle: "4 Years Remote (Australian Company) · Client-Facing Ownership · Production Systems",
+  profileSummary:
+    "Full Stack Software Engineer with 4 years of remote experience at an Australian technology company, owning production systems end-to-end across backend and API architecture, identity and access management, event-driven services, observability, incident response, cross-platform mobile apps, and cross-timezone asynchronous client collaboration. Pairs deep full-stack fundamentals with AI-native engineering workflows (Claude, Google Antigravity, reusable agent rules and skills, Graphify) validated rigorously against architecture, security, and maintainability standards.",
   email: "abdabdulla78@gmail.com",
   phone: "+91-6382344165",
   github: "https://github.com/Mohamed-Abdulla",
   linkedin: "https://www.linkedin.com/in/mohamed-abdulla-a4084922a/",
   hashnode: "https://mohamed786.hashnode.dev/",
   portfolio: "https://mohamedabdulla.vercel.app",
-  publishedApps: [
-    {
-      name: "VitaliT (iOS)",
-      url: "https://apps.apple.com/in/app/vitalit-by-fabulous50s/id6745781494",
-    },
-    {
-      name: "ContractorSync (iOS)",
-      url: "https://apps.apple.com/in/app/contractor-sync/id6751570163",
-    },
-  ],
+  publishedApps: [],
   selectedHighlights: [
-    "Shipped two production mobile apps, VitaliT and ContractorSync, to the App Store and Google Play, with VitaliT reaching 4K+ users and running in production for 1.5+ years",
-    "Architected enterprise identity and access management with Kong, Keycloak, OAuth2, OIDC, JWT, RBAC, and HashiCorp Vault",
-    "Implemented encrypted payload handling and secure data exchange across backend and frontend applications",
-    "Built centralized observability (ELK Stack, Filebeat, Uptime Kuma) for production logging, health checks, and incident response",
-    "Established AI-assisted engineering workflows using agent rules, skills, and codebase knowledge graphs, taking a client project from an estimated six-month development scope to approximately eight weeks through structured context engineering and engineering-led validation",
+    "**Rapid Cloud Platform Delivery:** Architected and shipped a multi-cloud deployment platform (Terraform, AWS Organizations, OCI Ubuntu VMs with isolated per-project user namespaces) within 3 weeks via AI-assisted workflows.",
+    "**Production Mobile Scale:** Delivered a production Wellness & Fitness App (4K+ users, 1.5+ years live) and an enterprise Workforce Attendance Platform using Flutter (iOS & Android), FastAPI, and Oracle.",
+    "**Zero-Trust Security Architecture:** Implemented enterprise IAM and secrets management with Kong, Keycloak, OAuth2, OIDC, JWT, RBAC, HashiCorp Vault, AWS Secrets Manager, and encrypted payload exchange.",
+    "**Production Reliability:** Built centralized observability, health checks, and incident response pipelines using ELK Stack, Filebeat, and Uptime Kuma.",
+    "**AI-Native Engineering Velocity:** Compressed an estimated 6-month client project scope to ~8 weeks using reusable agent rules, skills, and Graphify codebase knowledge graphs with engineering-led validation.",
   ],
   areasOfExpertise: [
-    "AI Engineering",
+    "AI-Native Engineering (Claude, Google Antigravity, Agent Rules & Skills, Graphify)",
     "System Design & Microservices",
-    "Event-Driven Systems (Kafka, RabbitMQ)",
-    "Backend Architecture (FastAPI, NestJS, Node.js)",
-    "Identity & Security (Kong, Keycloak, OAuth2, OIDC, Vault)",
-    "Database Optimization (PostgreSQL, MySQL, Oracle, Redis)",
-    "Observability (ELK Stack, Filebeat, Uptime Kuma)",
+    "Event-Driven Systems (Kafka, RabbitMQ, ActiveMQ)",
+    "Cloud & Infrastructure Automation (Terraform, AWS, OCI, Cloudflare)",
+    "Identity & Zero-Trust Security (Kong, Keycloak, OAuth2, OIDC, Vault)",
+    "Backend Architecture (FastAPI, NestJS, Node.js, Spring Boot)",
+    "Database Optimization (PostgreSQL, MySQL, Oracle, Redis, Elasticsearch)",
+    "Observability & Reliability (ELK Stack, Filebeat, Uptime Kuma)",
     "Mobile Development (Flutter iOS & Android)",
-    "Modern Web (Next.js, React, Tailwind CSS)",
-    "DevOps & Containers (Docker, Swarm, Nginx, CI/CD)",
+    "Modern Web & SEO (Next.js, React, Tailwind CSS)",
   ],
   skillsCategories: [
     {
@@ -132,7 +123,7 @@ export const resumeInfo: IResumeData = {
     },
     {
       category: "Languages",
-      skills: ["JavaScript", "TypeScript", "Python", "Java", "Dart"],
+      skills: ["TypeScript", "JavaScript", "Python", "Java", "Dart"],
     },
     {
       category: "Backend",
@@ -144,7 +135,7 @@ export const resumeInfo: IResumeData = {
     },
     {
       category: "Mobile",
-      skills: ["Flutter (iOS & Android)", "App Store & Play Store"],
+      skills: ["Flutter (iOS & Android)"],
     },
     {
       category: "Databases",
@@ -156,24 +147,59 @@ export const resumeInfo: IResumeData = {
     },
     {
       category: "Cloud & DevOps",
-      skills: ["Docker", "Docker Swarm", "AWS", "Oracle Cloud Infrastructure (OCI)", "Nginx", "CI/CD"],
+      skills: [
+        "Terraform",
+        "AWS",
+        "Oracle Cloud Infrastructure (OCI)",
+        "Cloudflare",
+        "Docker",
+        "Docker Swarm",
+        "Nginx",
+        "CI/CD",
+        "Linux/VM Hardening",
+        "User Namespace Isolation",
+      ],
     },
     {
       category: "Security",
-      skills: ["Keycloak", "Kong", "OAuth2", "OIDC", "JWT", "RBAC", "HashiCorp Vault", "Encryption"],
+      skills: [
+        "Keycloak",
+        "Kong",
+        "OAuth2",
+        "OIDC",
+        "JWT",
+        "RBAC",
+        "HashiCorp Vault",
+        "AWS Secrets Manager",
+        "Encryption",
+      ],
     },
     {
-      category: "Monitoring",
-      skills: ["ELK Stack", "Filebeat", "Uptime Kuma"],
+      category: "Monitoring & Quality",
+      skills: [
+        "ELK Stack",
+        "Filebeat",
+        "Uptime Kuma",
+        "API & Regression Testing",
+        "OpenAPI/Postman",
+        "Jest (AI-assisted)",
+      ],
     },
   ],
   independentProjects: [
     {
       title: "Wattflow",
-      subtitle: "Energy Consumption Processing Application",
+      subtitle: "High-Throughput Energy Processing & BFF Platform",
       bullets: [
-        "Developed an energy consumption processing application using Spring Boot and Apache Kafka, focusing on high-throughput event processing",
-        "Load-tested Kafka-based processing workflows and achieved a measured throughput of 40,000 records per second",
+        "Engineered an energy consumption processing system using Spring Boot, Apache Kafka, Kong API Gateway, Keycloak + Redis Web BFF, gRPC, and a Swagger developer portal paired with Next.js Web and Flutter clients.",
+        "Load-tested Kafka-based streaming workflows and achieved a measured throughput of 40,000 records per second.",
+      ],
+    },
+    {
+      title: "AI-Native Media & Studio Pipeline",
+      subtitle: "claude-faceless-shorts-creator · Automated Video Studio",
+      bullets: [
+        "Built an end-to-end automated video creation studio using Remotion TSX, Edge-TTS neural voices, and a Vite + React Studio UI orchestrated with agentic workflows.",
       ],
     },
   ],
@@ -182,25 +208,13 @@ export const resumeInfo: IResumeData = {
       title: "Building Scalable Java Microservices with Spring Boot and Spring Cloud",
       issuer: "Google Cloud",
     },
-    {
-      title: "Full Stack Web Development Internship Program",
-      issuer: "Edureka",
-    },
-    {
-      title: "Front-End Web Development with React",
-      issuer: "Coursera",
-    },
-    {
-      title: "Front-End Web UI Frameworks and Tools: Bootstrap 4",
-      issuer: "Coursera",
-    },
   ],
   education: [
     {
       degree: "B.Tech in Information Technology (GPA: 8.0/10)",
       institution: "Francis Xavier Engineering College",
       duration: "2022 – 2025",
-      location: "Tirunelveli",
+      location: "Tirunelveli (Autonomous institution · Completed concurrently with full-time remote employment)",
     },
     {
       degree: "Diploma in Electrical and Electronics Engineering (94%)",
@@ -215,8 +229,8 @@ export const resumeInfo: IResumeData = {
   ],
   interests: [
     "System Design & Architecture",
-    "Building Side Projects",
-    "Mobile App Development",
+    "Cloud & Infrastructure Automation",
+    "AI-Native Engineering",
     "Technical Writing",
   ],
   languages: [
@@ -227,220 +241,138 @@ export const resumeInfo: IResumeData = {
 
 export const aboutsData: IAbout[] = [
   {
-    title: "Full Stack Developer",
-    description: "I build robust applications from frontend to backend — delivering fast, scalable, and user-focused experiences using Flutter, Next.js, Node.js, and more.",
-    imgUrl: "/assets/bgIMG.png"
+    title: "End-to-End Full Stack Ownership",
+    description:
+      "I own production systems from pre-sales discovery and architecture through backend APIs, IAM, databases, and responsive web or mobile interfaces.",
+    imgUrl: "/assets/bgIMG.png",
   },
   {
-    title: "Mobile App Developer",
-    description: "I craft high-performance, cross-platform mobile apps using Flutter — designed for speed, scalability, and beautiful native-like experiences.",
-    imgUrl: "/assets/mobile.png"
+    title: "Cloud & Infrastructure Architect",
+    description:
+      "I automate multi-cloud provisioning with Terraform, AWS Organizations, OCI VM hardening, Cloudflare DNS, Docker Swarm, and Nginx.",
+    imgUrl: "/assets/docker.svg",
   },
   {
-    title: "Deployment Architect",
-    description: "I handle deployments like a pro — containerizing apps with Docker, configuring Nginx, and managing CI/CD workflows for smooth, scalable production releases.",
-    imgUrl: "/assets/docker.svg"
+    title: "Production Mobile Engineering",
+    description:
+      "I build and operate cross-platform Flutter iOS and Android apps serving thousands of active users with real-time sync, payments, and RBAC.",
+    imgUrl: "/assets/mobile.png",
   },
   {
-    title: "Freelancer & Consultant",
-    description: "I collaborate with clients to deliver tailored digital solutions — balancing form and function with clear communication and fair pricing.",
-    imgUrl: "/assets/circle.svg"
-  }
+    title: "AI-Native Delivery & Reliability",
+    description:
+      "I pair Claude, Google Antigravity, reusable agent rules/skills, and Graphify with ELK observability and zero-trust security standards.",
+    imgUrl: "/assets/circle.svg",
+  },
 ];
 
 export const projectsData: IProject[] = [
-  // 1. Mobile Apps (From Resume highlights)
   {
-    title: "VitaliT Fitness App",
-    description: "Led backend and mobile architecture for a production Flutter fitness app featuring AI-powered meal recommendations, gamification modules, subscriptions, and payment gateways. Live in production for 1.5+ years on the App Store (4K+ users).",
-    projectLink: "https://apps.apple.com/in/app/vitalit-by-fabulous50s/id6745781494",
-    codeLink: "https://github.com/Mohamed-Abdulla",
+    title: "Cloud Deployment & Infrastructure Automation Platform",
+    description:
+      "Flagship multi-cloud platform delivered in 3 weeks. Automates Terraform provisioning, AWS Organizations, OCI Ubuntu VM hardening with isolated per-project user namespaces, GitHub PAT workflows, Cloudflare DNS, and Kong/Keycloak security.",
+    projectLink: "#",
+    codeLink: "#",
+    imgUrl: "/assets/docker.svg",
+    tags: ["Cloud & DevOps", "Backend/Services", "Featured"],
+    featured: true,
+  },
+  {
+    title: "Wellness & Fitness App",
+    description:
+      "Production Flutter iOS & Android application serving 4K+ users for 1.5+ years. Features AI-powered meal recommendations, gamification modules, subscriptions, and payment gateway integrations.",
+    projectLink: "#",
+    codeLink: "#",
     imgUrl: "/assets/mobile.png",
     tags: ["Mobile App", "Full Stack", "Featured"],
-    featured: true
+    featured: true,
   },
   {
-    title: "ContractorSync Workforce Platform",
-    description: "Designed enterprise attendance tracking client app in Flutter and built a FastAPI/Oracle backend for real-time shift tracking and role-based access for supervisors and admins. Published to iOS App Store & Google Play.",
-    projectLink: "https://apps.apple.com/in/app/contractor-sync/id6751570163",
-    codeLink: "https://github.com/Mohamed-Abdulla",
-    imgUrl: "/assets/mobile.png",
+    title: "Workforce Attendance Platform",
+    description:
+      "Enterprise mobile and backend platform built with Flutter, FastAPI, and Oracle. Delivers real-time shift tracking and granular role-based access control for field personnel, supervisors, and administrators.",
+    projectLink: "#",
+    codeLink: "#",
+    imgUrl: "/assets/flutter.svg",
     tags: ["Mobile App", "Backend/Services", "Featured"],
-    featured: true
+    featured: true,
   },
-  // 2. High-throughput & Distributed Systems
+  {
+    title: "Financial Claims Platform",
+    description:
+      "Backend and enterprise integration platform featuring automated Xero API synchronization and webhook-driven invoice automation workflows for production financial operations.",
+    projectLink: "#",
+    codeLink: "#",
+    imgUrl: "/assets/fastapi.svg",
+    tags: ["Backend/Services", "Featured"],
+    featured: true,
+  },
   {
     title: "Wattflow Energy Processing",
-    description: "Developed an energy consumption processing application using Spring Boot and Apache Kafka, focusing on high-throughput event processing. Load-tested Kafka-based processing workflows and achieved a measured throughput of 40,000 records per second.",
-    projectLink: "https://github.com/Mohamed-Abdulla",
-    codeLink: "https://github.com/Mohamed-Abdulla",
+    description:
+      "High-throughput distributed energy processing system built with Spring Boot, Apache Kafka (40,000 records/sec), Kong API Gateway, Keycloak + Redis Web BFF, gRPC, Swagger Portal, Next.js Web, and Flutter App.",
+    projectLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
+    codeLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
     imgUrl: "/assets/kafka.svg",
-    tags: ["Backend/Services", "Featured"],
-    featured: true
-  },
-  // 2. High-scale Backends (From Resume / Sanity)
-  {
-    title: "Microservices Video-to-MP3 Converter",
-    description: "A highly-scalable, containerized event-driven system with Docker and Kubernetes that converts uploads (video files) to MP3 audio files. Uses microservices for authentication, GridFS storage, notifications (via email queues), and RabbitMQ/Kafka message processing queues.",
-    projectLink: "https://github.com/Mohamed-Abdulla/system_design",
-    codeLink: "https://github.com/Mohamed-Abdulla/system_design",
-    imgUrl: "/assets/docker.svg",
-    tags: ["Backend/Services", "Featured"],
-    featured: true
+    tags: ["Backend/Services", "Full Stack", "Featured"],
+    featured: true,
   },
   {
-    title: "AidMesh Aid Coordination Platform",
-    description: "Independent project. A real-time emergency aid coordination system using event-driven microservices designed to handle thousands of concurrent requests. Built with Node.js/NestJS, Kafka, RabbitMQ, Keycloak, and Kong Gateway.",
-    projectLink: "https://github.com/Mohamed-Abdulla/AidMesh",
-    codeLink: "https://github.com/Mohamed-Abdulla/AidMesh",
-    imgUrl: "/assets/docker.svg",
-    tags: ["Backend/Services", "Featured"],
-    featured: true
-  },
-  {
-    title: "MediaStreamX Video Streamer",
-    description: "A highly scalable video streaming server built using Node.js and MongoDB GridFS. Designed for efficient large media chunk chunking, buffering, and high-throughput content delivery.",
-    projectLink: "https://github.com/Mohamed-Abdulla/mongo_db_gridfs",
-    codeLink: "https://github.com/Mohamed-Abdulla/mongo_db_gridfs",
-    imgUrl: "/assets/graphql.png",
-    tags: ["Backend/Services"],
-    featured: false
-  },
-  // 3. Web & Full Stack Platforms (From Sanity / Resume)
-  {
-    title: "Colakin Public Website",
-    description: "Designed, optimized, and built the company's 40+ page corporate website in Next.js, implementing SEO, GDPR-compliant cookie consent, Google Analytics tracking, and premium visual components to support business growth.",
+    title: "Colakin Corporate Platform",
+    description:
+      "Designed and engineered a 40+ page Next.js corporate platform featuring structured SEO architecture, GDPR-compliant cookie consent, and Google Analytics integration.",
     projectLink: "https://colakin.com/",
     codeLink: "https://github.com/Mohamed-Abdulla/colakin-next",
     imgUrl: "/assets/nextjs.png",
     tags: ["Full Stack", "Featured"],
-    featured: true
+    featured: true,
   },
   {
-    title: "RBAC Auth System",
-    description: "A role-based access control authentication system built with Next.js and NextAuth.js. Supports secure JSON Web Token (JWT) sessions, protected routing, custom access roles, and database integrations.",
-    projectLink: "https://auth-next-abd.vercel.app/",
-    codeLink: "https://github.com/Mohamed-Abdulla/auth-next",
-    imgUrl: "/assets/typescript.png",
-    tags: ["Full Stack"],
-    featured: false
-  },
-  {
-    title: "Eco Vision Waste Management",
-    description: "An AI-powered Waste Management System showcasing full-stack integration of machine learning categorization and interactive analytics dashboards.",
-    projectLink: "https://eco-vision-umber.vercel.app/",
-    codeLink: "https://github.com/Mohamed-Abdulla/eco-vision",
-    imgUrl: "/assets/mern.png",
-    tags: ["Full Stack"],
-    featured: false
-  },
-  {
-    title: "LMS Education Platform",
-    description: "Learning Management System (LMS) designed for educational institutions to coordinate course materials, grading, student profiles, and online lectures.",
-    projectLink: "https://lms-platform-tau.vercel.app/",
-    codeLink: "https://github.com/Mohamed-Abdulla/lms",
+    title: "AI-Native Media & Studio Pipeline",
+    description:
+      "claude-faceless-shorts-creator: Automated vertical video production studio built with Remotion TSX, Edge-TTS neural voices, a Vite + React Studio UI, and structured agentic workflows.",
+    projectLink: "https://github.com/Mohamed-Abdulla/claude-faceless-shorts-creator",
+    codeLink: "https://github.com/Mohamed-Abdulla/claude-faceless-shorts-creator",
     imgUrl: "/assets/react.png",
-    tags: ["Full Stack"],
-    featured: false
+    tags: ["AI Engineering", "Full Stack", "Featured"],
+    featured: true,
   },
   {
-    title: "HooBank Modern Banking UI",
-    description: "A sleek, responsive modern UI/UX design of a banking application showcasing custom gradients, responsive card positioning, and glassmorphic designs.",
-    projectLink: "https://abd-hoobank.netlify.app",
-    codeLink: "https://github.com/Mohamed-Abdulla/UI-UX-Modern-Projects/tree/hoobank/HooBank",
-    imgUrl: "/assets/twind.png",
-    tags: ["Design/3D"],
-    featured: false
+    title: "AidMesh Aid Coordination Platform",
+    description:
+      "Real-time event-driven aid coordination microservices built with NestJS, Apache Kafka, RabbitMQ, Keycloak, and Kong API Gateway for high-concurrency dispatch.",
+    projectLink: "https://github.com/Mohamed-Abdulla",
+    codeLink: "https://github.com/Mohamed-Abdulla",
+    imgUrl: "/assets/nestjs.svg",
+    tags: ["Backend/Services", "Featured"],
+    featured: true,
   },
   {
-    title: "Modern Admin Dashboard",
-    description: "An interactive admin control panel mock design showing advanced stats charts, user table manipulation, task lists, and calendar UI elements.",
-    projectLink: "https://modern-admin-panel.netlify.app/",
-    codeLink: "https://github.com/Mohamed-Abdulla/Full-Stack-Web-Development/tree/modern-admin-panel",
-    imgUrl: "/assets/figma.png",
-    tags: ["Design/3D"],
-    featured: false
+    title: "Centralized Observability & Alerting",
+    description:
+      "Production monitoring and log aggregation stack built with Docker Compose, ELK Stack, Filebeat, and Uptime Kuma for real-time health checks and incident response.",
+    projectLink: "https://github.com/Mohamed-Abdulla/monitoring-alerting",
+    codeLink: "https://github.com/Mohamed-Abdulla/monitoring-alerting",
+    imgUrl: "/assets/elasticsearch.svg",
+    tags: ["Cloud & DevOps", "Backend/Services", "Featured"],
+    featured: true,
   },
-  {
-    title: "Zomato Clone",
-    description: "MERN stack Zomato food ordering clone showcasing geolocation mapping, restaurant reviews, menu indexing, and mock payment screens.",
-    projectLink: "https://github.com/Mohamed-Abdulla/Full-Stack-Web-Development/tree/MERN-Zomato",
-    codeLink: "https://github.com/Mohamed-Abdulla/Full-Stack-Web-Development/tree/MERN-Zomato",
-    imgUrl: "/assets/mern.png",
-    tags: ["Full Stack"],
-    featured: false
-  },
-  {
-    title: "NFT Marketplace App",
-    description: "NFT bidding and trading application featuring mobile client mockups and a web-based landing page showcasing active bids and blockchain art arrays.",
-    projectLink: "https://abdnftmarketplace.netlify.app",
-    codeLink: "https://github.com/Mohamed-Abdulla/Mobile-Apps/tree/NFT-App",
-    imgUrl: "/assets/sass.png",
-    tags: ["Mobile App", "Design/3D"],
-    featured: false
-  },
-  {
-    title: "Voyago Travel Planner",
-    description: "A modern travel planning and journey coordination app built using React, Next.js, and TypeScript, featuring dynamic maps integration and trip scheduler workflows.",
-    projectLink: "https://github.com/Mohamed-Abdulla/Voyago",
-    codeLink: "https://github.com/Mohamed-Abdulla/Voyago",
-    imgUrl: "/assets/nextjs.png",
-    tags: ["Full Stack", "Featured"],
-    featured: true
-  },
-  {
-    title: "Project Synergy",
-    description: "A collaborative workspace and team communication tool built with TypeScript, Next.js, and Tailwind CSS. Supports real-time project management and task allocation dashboards.",
-    projectLink: "https://github.com/Mohamed-Abdulla/project-synergy",
-    codeLink: "https://github.com/Mohamed-Abdulla/project-synergy",
-    imgUrl: "/assets/twind.png",
-    tags: ["Full Stack", "Featured"],
-    featured: true
-  },
-  {
-    title: "MERN Stack Mega Repo",
-    description: "A comprehensive repository containing my MERN Stack portfolio and Data Structures & Algorithms (DSA) work. Includes branches for clones of YouTube, Facebook, Netflix, and booking apps.",
-    projectLink: "https://github.com/Mohamed-Abdulla/Full-Stack-Web-Development",
-    codeLink: "https://github.com/Mohamed-Abdulla/Full-Stack-Web-Development",
-    imgUrl: "/assets/mern.png",
-    tags: ["Full Stack"],
-    featured: false
-  },
-  {
-    title: "DevOps Infrastructure Engine",
-    description: "A centralized repository detailing my DevOps architecture setups, including container setups, Docker Swarm orchestration configurations, Kubernetes deployments, and CI/CD pipelines.",
-    projectLink: "https://github.com/Mohamed-Abdulla/DEVOPS",
-    codeLink: "https://github.com/Mohamed-Abdulla/DEVOPS",
-    imgUrl: "/assets/docker.svg",
-    tags: ["Backend/Services"],
-    featured: false
-  },
-  {
-    title: "Disney+ Frontend Clone",
-    description: "A high-fidelity frontend clone of the Disney+ landing page built with React and Styled Components. Features user profiles, video sliders, dynamic page details, and hover card states.",
-    projectLink: "https://github.com/Mohamed-Abdulla/disney-plus-clone",
-    codeLink: "https://github.com/Mohamed-Abdulla/disney-plus-clone",
-    imgUrl: "/assets/react.png",
-    tags: ["Design/3D"],
-    featured: false
-  }
 ];
 
 export const skillsData: ISkill[] = [
   // Frontend
   { name: "React", bgColor: "#edf2f8", icon: "/assets/react.png", category: "frontend" },
-  { name: "NEXT JS", bgColor: "#edf2f8", icon: "/assets/nextjs_icon.png", category: "frontend" },
+  { name: "Next.js", bgColor: "#edf2f8", icon: "/assets/nextjs_icon.png", category: "frontend" },
   { name: "TypeScript", bgColor: "#edf2f8", icon: "/assets/typescript.png", category: "frontend" },
   { name: "JavaScript", bgColor: "#edf2f8", icon: "/assets/javascript.png", category: "frontend" },
   { name: "Tailwind CSS", bgColor: "#edf2f8", icon: "/assets/twind.png", category: "frontend" },
-  { name: "Sass", bgColor: "#edf2f8", icon: "/assets/sass.png", category: "frontend" },
   // Backend & Languages
-  { name: "Node JS", bgColor: "#edf2f8", icon: "/assets/node.png", category: "backend" },
+  { name: "Node.js", bgColor: "#edf2f8", icon: "/assets/node.png", category: "backend" },
   { name: "NestJS", bgColor: "#edf2f8", icon: "/assets/nestjs.svg", category: "backend" },
   { name: "FastAPI", bgColor: "#edf2f8", icon: "/assets/fastapi.svg", category: "backend" },
   { name: "Python", bgColor: "#edf2f8", icon: "/assets/python.svg", category: "backend" },
   { name: "Java", bgColor: "#edf2f8", icon: "/assets/java.svg", category: "backend" },
-  { name: "Graphql", bgColor: "#edf2f8", icon: "/assets/graphql.png", category: "backend" },
+  { name: "GraphQL", bgColor: "#edf2f8", icon: "/assets/graphql.png", category: "backend" },
   // DevOps / Messaging
   { name: "Docker", bgColor: "#edf2f8", icon: "/assets/docker.svg", category: "devops" },
   { name: "Kafka", bgColor: "#edf2f8", icon: "/assets/kafka.svg", category: "devops" },
@@ -448,15 +380,14 @@ export const skillsData: ISkill[] = [
   { name: "Nginx", bgColor: "#edf2f8", icon: "/assets/nginx.svg", category: "devops" },
   { name: "Kong Gateway", bgColor: "#edf2f8", icon: "/assets/kong.svg", category: "devops" },
   { name: "Keycloak", bgColor: "#edf2f8", icon: "/assets/keycloak.svg", category: "devops" },
-  { name: "Elastic Search", bgColor: "#edf2f8", icon: "/assets/elasticsearch.svg", category: "devops" },
+  { name: "Elasticsearch", bgColor: "#edf2f8", icon: "/assets/elasticsearch.svg", category: "devops" },
   // Databases
   { name: "PostgreSQL", bgColor: "#edf2f8", icon: "/assets/postgresql.svg", category: "database" },
   { name: "Oracle", bgColor: "#edf2f8", icon: "/assets/oracle.svg", category: "database" },
   { name: "Redis", bgColor: "#edf2f8", icon: "/assets/redis.svg", category: "database" },
   // Mobile / Other
   { name: "Flutter", bgColor: "#edf2f8", icon: "/assets/flutter.svg", category: "other" },
-  { name: "React Native", bgColor: "#edf2f8", icon: "/assets/react.png", category: "other" },
-  { name: "Git", bgColor: "#edf2f8", icon: "/assets/git.png", category: "other" }
+  { name: "Git", bgColor: "#edf2f8", icon: "/assets/git.png", category: "other" },
 ];
 
 export const experienceTimeline: IExperienceTimeline[] = [
@@ -464,61 +395,63 @@ export const experienceTimeline: IExperienceTimeline[] = [
     year: "2022 – Present",
     works: [
       {
-        role: "Full Stack Developer",
+        role: "Full Stack Software Engineer",
         company: "Colakin",
         duration: "11/2022 – Present",
-        location: "Remote",
+        location: "Full-Time · Remote (Australia)",
         desc: [
-          "**VitaliT (Flutter, iOS & Android):** Led backend and mobile architecture for a production fitness app with AI-powered meal recommendations, gamification, subscriptions, and payment processing; live in production for 1.5+ years",
-          "**ContractorSync (Flutter, FastAPI, Oracle):** Designed an enterprise workforce attendance platform with real-time shift tracking and role-based access for contractors, supervisors, and administrators",
-          "**Financial claims platform:** Led backend implementation and delivered the platform for production demonstration; integrated Xero for automated invoice processing with API sync and webhook-driven workflows",
-          "**Security:** Architected authentication and authorization with Kong, Keycloak, OAuth2, OIDC, JWT, and RBAC; managed secrets with HashiCorp Vault; implemented encrypted payload handling and secure data exchange",
-          "**Distributed systems:** Designed event-driven workflows with Kafka, RabbitMQ; optimized PostgreSQL, MySQL, and Oracle for transactional workloads",
-          "**Platform and DevOps:** Built ELK-based observability with Filebeat and Uptime Kuma; managed Docker, Docker Swarm, Nginx, and CI/CD pipelines",
-          "**Web:** Built the Next.js foundation of colakin.com, a 40+ page SEO-optimized site with cookie consent and Google Analytics",
-          "**Solution engineering:** Supported pre-sales technical discovery through requirements analysis, technical specifications, architecture evaluation, and implementation plans for client-facing proposals",
-          "**AI-assisted engineering:** Leveraged Claude, Google Antigravity, and related tools for implementation, debugging, refactoring, and testing; maintained reusable agent rules, skills, and Graphify codebase knowledge graphs to keep AI output consistent with existing architecture and reduce redundant context",
-          "**Leadership:** Led architecture decisions, conducted code reviews, and mentored junior developers"
-        ]
-      }
-    ]
+          "**Cloud Deployment & Infrastructure Automation Platform:** Architected and delivered a multi-cloud deployment platform in 3 weeks via AI-assisted workflows using Terraform, AWS Organizations, OCI Ubuntu VM hardening with isolated per-project user namespaces, GitHub PAT automation, Cloudflare DNS, and Kong/Keycloak.",
+          "**Wellness & Fitness App (Flutter, iOS & Android):** Led backend and mobile architecture for a production wellness and fitness application (4K+ users, 1.5+ years live) with AI-powered meal recommendations, gamification, subscriptions, and payment processing.",
+          "**Workforce Attendance Platform (Flutter, FastAPI, Oracle):** Designed an enterprise attendance platform with real-time shift tracking and role-based access control for field personnel, supervisors, and administrators.",
+          "**Financial Claims Platform:** Led backend implementation and delivered the platform for production demonstration; integrated Xero for automated invoice processing with API sync and webhook-driven workflows.",
+          "**Zero-Trust Security & IAM:** Architected authentication and authorization with Kong, Keycloak, OAuth2, OIDC, JWT, and RBAC; managed secrets with HashiCorp Vault and AWS Secrets Manager; implemented encrypted payload handling and secure data exchange.",
+          "**Distributed Systems & Databases:** Designed event-driven workflows with Kafka and RabbitMQ; optimized PostgreSQL, MySQL, and Oracle for transactional workloads.",
+          "**Observability & DevOps:** Built ELK-based observability with Filebeat and Uptime Kuma for production logging, health checks, and incident response; managed Docker, Docker Swarm, Nginx, and CI/CD pipelines.",
+          "**Web & SEO:** Built the Next.js foundation of colakin.com, a 40+ page SEO-optimized site with cookie consent and Google Analytics.",
+          "**Client-Facing & Solution Ownership:** Collaborated asynchronously across timezones with Australian stakeholders, translating business requirements into technical specifications, architecture evaluations, and implementation plans.",
+          "**AI-Native Engineering & Quality:** Leveraged Claude, Google Antigravity, reusable agent rules/skills, and Graphify codebase knowledge graphs to compress a 6-month scope to ~8 weeks while validating output against architecture, security, OpenAPI/Postman, API & regression testing, and Jest (AI-assisted) standards.",
+        ],
+      },
+    ],
   },
   {
-    year: "Part-Time",
+    year: "2022",
     works: [
       {
         role: "Software Developer",
         company: "Kasadsara Tech",
-        duration: "Part-Time",
+        duration: "09/2022 – 11/2022 · Part-Time",
         location: "India",
         desc: [
-          "Developed backend APIs and Next.js frontend features for internal and client-facing systems",
-          "Built a User Timesheet Management System with a Kanban-style workflow for tracking hours and project allocation",
-          "Contributed to the website remodel, improving structure and performance"
-        ]
-      }
-    ]
-  }
+          "Developed backend APIs and Next.js frontend features for internal and client-facing systems.",
+          "Built a User Timesheet Management System with a Kanban-style workflow for tracking hours and project allocation.",
+          "Contributed to the corporate website remodel, improving structure, responsiveness, and performance.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const testimonialsData = [
   {
     name: "Sarah",
     company: "Netflix (Mock Client)",
-    feedback: "Mohamed is an outstanding engineer! He has an exceptional eye for system design and builds extremely fast, reliable full-stack and mobile products.",
-    imgUrl: "/assets/circle.svg"
+    feedback:
+      "Mohamed is an outstanding engineer! He has an exceptional eye for system design and builds extremely fast, reliable full-stack and mobile products.",
+    imgUrl: "/assets/circle.svg",
   },
   {
     name: "Mark",
     company: "Facebook (Mock Client)",
-    feedback: "Excellent developer. His grasp of complex distributed pipelines (Kafka/RabbitMQ) and custom authentication frameworks is top notch.",
-    imgUrl: "/assets/circle.svg"
-  }
+    feedback:
+      "Excellent developer. His grasp of complex distributed pipelines (Kafka/RabbitMQ) and custom authentication frameworks is top notch.",
+    imgUrl: "/assets/circle.svg",
+  },
 ];
 
 export const brandsData = [
   { name: "Spotify", imgUrl: "/assets/circle.svg" },
   { name: "Skype", imgUrl: "/assets/circle.svg" },
   { name: "Bolt", imgUrl: "/assets/circle.svg" },
-  { name: "New Balance", imgUrl: "/assets/circle.svg" }
+  { name: "New Balance", imgUrl: "/assets/circle.svg" },
 ];
