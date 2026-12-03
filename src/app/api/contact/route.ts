@@ -32,9 +32,10 @@ export async function POST(request: Request) {
 
     const data = await res.json();
     return NextResponse.json({ success: true, data });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Telegram Form Submission Error:", error);
-    return NextResponse.json({ error: error.message || "Failed to deliver message" }, { status: 500 });
+    const message = error instanceof Error ? error.message : "Failed to deliver message";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 export async function GET() {

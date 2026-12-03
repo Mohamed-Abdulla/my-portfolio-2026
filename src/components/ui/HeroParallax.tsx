@@ -44,7 +44,7 @@ export const HeroParallax = ({ products }: { products: IProject[] }) => {
   return (
     <div
       ref={containerRef}
-      className="h-[110vh] sm:h-[135vh] min-h-150 sm:min-h-237.5 w-full overflow-x-hidden overflow-y-visible relative flex flex-col bg-[#080c14] z-10"
+      className="h-[110vh] sm:h-[135vh] min-h-150 sm:min-h-237.5 w-full overflow-x-hidden overflow-y-visible relative flex flex-col bg-[#090C10] z-10"
     >
       {/* Normal scrolling header (outside sticky, avoids vertical height conflicts) */}
       <Header />
@@ -95,31 +95,36 @@ export const HeroParallax = ({ products }: { products: IProject[] }) => {
 const Header = () => {
   return (
     <div className="max-w-7xl mx-auto px-6 pt-24 pb-8 sm:pt-32 relative z-20 text-left w-full">
-      <span className="text-xs font-bold tracking-widest text-primary-accent uppercase mb-2 block">Portfolio</span>
+      <span className="text-xs font-bold tracking-widest text-primary-accent uppercase mb-2 block">
+        Production Systems &amp; Architecture
+      </span>
       <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold font-display text-white leading-tight mb-4">
-        The Ultimate <br />
-        <span className="text-gradient-blue-teal">Development Showcase</span>
+        Engineered for Scale: <br />
+        <span className="text-gradient-blue-teal">Systems &amp; Architecture Showcase</span>
       </h1>
       <p className="max-w-2xl text-xs sm:text-sm text-slate-400 leading-relaxed font-sans">
-        Browse through my engineering builds, distributed microservices, cross-platform mobile apps, and custom IAM
-        systems. Scroll down to watch the portfolio skew and slide in immersive 3D parallax.
+        Production-grade distributed microservices, custom IAM &amp; SSO platforms, cloud-native deployments, and
+        cross-platform mobile applications built for reliability, security, and scale.
       </p>
     </div>
   );
 };
 
 const ProductCard = ({ product }: { product: IProject }) => {
+  const hasProjectLink = Boolean(product.projectLink && product.projectLink !== "#");
+  const hasCodeLink = Boolean(product.codeLink && product.codeLink !== "#");
+
   return (
     <motion.div
       whileHover={{ y: -6 }}
       key={product.title}
-      className="group h-50 w-66.25 sm:h-62.5 sm:w-82.5 md:h-75 md:w-100 shrink-0 relative rounded-2xl overflow-hidden bg-slate-950/65 border border-card-border/80 shadow-2xl transition-all cursor-grab active:cursor-grabbing select-none group-hover:border-primary/50"
+      className="group h-50 w-66.25 sm:h-62.5 sm:w-82.5 md:h-75 md:w-100 shrink-0 relative rounded-2xl overflow-hidden bg-[#0d121a]/80 border border-card-border/80 shadow-2xl transition-all cursor-grab active:cursor-grabbing select-none group-hover:border-primary/50"
     >
       {/* Background vector dot matrix mesh */}
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-[0.12] group-hover:opacity-20 transition-opacity"
         style={{
-          backgroundImage: `radial-gradient(rgba(139, 92, 246, 0.3) 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(rgba(16, 185, 129, 0.3) 1px, transparent 1px)`,
           backgroundSize: "12px 12px",
         }}
       />
@@ -156,23 +161,34 @@ const ProductCard = ({ product }: { product: IProject }) => {
       </div>
 
       {/* Interactive Actions Overlay (triggers on group hover) */}
-      <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-all duration-300 z-30">
-        <a
-          href={product.projectLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-2.5 sm:p-3 rounded-full bg-linear-to-r from-primary to-secondary text-black hover:scale-110 transition-transform shadow-lg shadow-secondary/20 cursor-pointer"
-        >
-          <Eye className="w-4 h-4 sm:w-5 sm:h-5 text-black" />
-        </a>
-        <a
-          href={product.codeLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-2.5 sm:p-3 rounded-full glass-panel border-card-border hover:border-white text-white hover:scale-110 transition-transform cursor-pointer"
-        >
-          <FaGithub className="w-4 h-4 sm:w-5 sm:h-5" />
-        </a>
+      <div className="absolute inset-0 bg-[#090C10]/85 backdrop-blur-xs opacity-0 group-hover:opacity-100 flex items-center justify-center gap-4 transition-all duration-300 z-30">
+        {hasProjectLink && (
+          <a
+            href={product.projectLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${product.title}`}
+            className="p-2.5 sm:p-3 rounded-full bg-linear-to-r from-primary to-secondary text-black hover:scale-110 transition-transform shadow-lg shadow-primary/25 cursor-pointer"
+          >
+            <Eye className="w-4 h-4 sm:w-5 sm:h-5 text-black" />
+          </a>
+        )}
+        {hasCodeLink && (
+          <a
+            href={product.codeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Source code for ${product.title}`}
+            className="p-2.5 sm:p-3 rounded-full glass-panel border-card-border hover:border-primary/60 text-white hover:scale-110 transition-transform cursor-pointer"
+          >
+            <FaGithub className="w-4 h-4 sm:w-5 sm:h-5" />
+          </a>
+        )}
+        {!hasProjectLink && !hasCodeLink && (
+          <span className="px-3 py-1.5 rounded-full glass-panel border-primary/30 text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-primary">
+            Private Architecture
+          </span>
+        )}
       </div>
 
       {/* Card Info details bottom panel */}

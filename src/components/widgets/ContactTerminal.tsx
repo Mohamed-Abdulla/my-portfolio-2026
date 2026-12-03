@@ -209,10 +209,10 @@ export default function ContactTerminal() {
   return (
     <div
       onClick={() => inputRef.current?.focus({ preventScroll: true })}
-      className="w-full max-w-2xl mx-auto rounded-2xl border border-card-border/60 bg-[#080c14]/90 backdrop-blur-md overflow-hidden font-mono text-left shadow-2xl flex flex-col cursor-text relative group hover:border-slate-800 transition-colors duration-300"
+      className="w-full max-w-2xl mx-auto rounded-2xl border border-card-border/60 bg-[#090C10]/90 backdrop-blur-md overflow-hidden font-mono text-left shadow-2xl flex flex-col cursor-text relative group hover:border-slate-800 transition-colors duration-300"
     >
       {/* Terminal Title Bar */}
-      <div className="bg-[#0b101d] px-5 py-3.5 border-b border-card-border/60 flex items-center justify-between no-print">
+      <div className="bg-[#0d121a] px-5 py-3.5 border-b border-card-border/60 flex items-center justify-between no-print">
         <div className="flex items-center gap-2">
           <TerminalIcon className="w-4 h-4 text-slate-500" />
           <span className="text-slate-400 text-xs font-sans font-semibold tracking-wide">

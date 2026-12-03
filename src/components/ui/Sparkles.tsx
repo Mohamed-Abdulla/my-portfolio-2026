@@ -13,6 +13,17 @@ interface SparklesProps {
   particleColor?: string;
 }
 
+interface Particle {
+  x: number;
+  y: number;
+  size: number;
+  speedX: number;
+  speedY: number;
+  alpha: number;
+  fadeSpeed: number;
+  direction: number;
+}
+
 export const SparklesCore = (props: SparklesProps) => {
   const {
     id = "sparkles",
@@ -21,12 +32,12 @@ export const SparklesCore = (props: SparklesProps) => {
     maxSize = 1.2,
     particleDensity = 120,
     className,
-    particleColor = "#06b6d4",
+    particleColor = "#10B981",
   } = props;
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [context, setContext] = useState<CanvasRenderingContext2D | null>(null);
-  const particles = useRef<any[]>([]);
+  const particles = useRef<Particle[]>([]);
 
   useEffect(() => {
     if (canvasRef.current) {

@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState, MouseEvent } from "react";
+import React, { MouseEvent } from "react";
 import { useMotionValue, motion, useMotionTemplate } from "framer-motion";
 import { cn } from "../../lib/utils";
 
 export const CardSpotlight = ({
   children,
   radius = 350,
-  color = "rgba(139, 92, 246, 0.08)", // Glowing electric-violet radial overlay
+  color = "rgba(16, 185, 129, 0.09)", // Glowing emerald radial overlay
   className,
 }: {
   children: React.ReactNode;
@@ -28,7 +28,7 @@ export const CardSpotlight = ({
     <div
       onMouseMove={handleMouseMove}
       className={cn(
-        "relative rounded-3xl p-6 sm:p-8 bg-[#090f1d]/45 border border-card-border/60 hover:border-slate-800 transition-colors duration-300 overflow-hidden group/spotlight w-full h-full flex flex-col justify-between",
+        "relative rounded-3xl p-6 sm:p-8 bg-[#090C10]/60 border border-card-border/60 hover:border-emerald-500/30 transition-colors duration-300 overflow-hidden group/spotlight w-full h-full flex flex-col justify-between",
         className
       )}
     >

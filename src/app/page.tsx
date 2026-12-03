@@ -1,6 +1,7 @@
 import React from "react";
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/sections/Hero";
+import Highlights from "../components/sections/Highlights";
 import About from "../components/sections/About";
 import Work from "../components/sections/Work";
 import Skills from "../components/sections/Skills";
@@ -16,6 +17,7 @@ export default function Home() {
       <main className="grow">
         {/* Sections container */}
         <Hero />
+        <Highlights />
         <About />
         <Work />
         <Skills />
@@ -24,7 +26,7 @@ export default function Home() {
       </main>
 
       {/* Global Copyright Footer */}
-      <footer className="border-t border-card-border/30 bg-[#060a10] py-8 text-center text-xs text-slate-500 font-sans">
+      <footer className="border-t border-card-border/30 bg-[#06080b] py-8 text-center text-xs text-slate-500 font-sans">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} Mohamed Abdulla. All rights reserved.</p>
           <div className="flex gap-6">
