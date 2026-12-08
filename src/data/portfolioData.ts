@@ -127,7 +127,17 @@ export const resumeInfo: IResumeData = {
     },
     {
       category: "Backend",
-      skills: ["FastAPI", "Node.js", "NestJS", "Express.js", "Spring Boot", "Prisma", "Drizzle", "Sequelize", "GraphQL"],
+      skills: [
+        "FastAPI",
+        "Node.js",
+        "NestJS",
+        "Express.js",
+        "Spring Boot",
+        "Prisma",
+        "Drizzle",
+        "Sequelize",
+        "GraphQL",
+      ],
     },
     {
       category: "Frontend",
@@ -233,10 +243,7 @@ export const resumeInfo: IResumeData = {
     "AI-Native Engineering",
     "Technical Writing",
   ],
-  languages: [
-    "English (Professional)",
-    "Tamil (Native)",
-  ],
+  languages: ["English (Professional)", "Tamil (Native)"],
 };
 
 export const aboutsData: IAbout[] = [
@@ -392,12 +399,12 @@ export const skillsData: ISkill[] = [
 
 export const experienceTimeline: IExperienceTimeline[] = [
   {
-    year: "2022 – Present",
+    year: "2022 – 2026",
     works: [
       {
         role: "Full Stack Software Engineer",
         company: "Colakin",
-        duration: "11/2022 – Present",
+        duration: "11/2022 – 11/2026 · Full-Time",
         location: "Full-Time · Remote (Australia)",
         desc: [
           "**Cloud Deployment & Infrastructure Automation Platform:** Architected and delivered a multi-cloud deployment platform in 3 weeks via AI-assisted workflows using Terraform, AWS Organizations, OCI Ubuntu VM hardening with isolated per-project user namespaces, GitHub PAT automation, Cloudflare DNS, and Kong/Keycloak.",
