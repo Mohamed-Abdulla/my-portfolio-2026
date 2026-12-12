@@ -26,11 +26,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mohamedabdulla.vercel.app"),
   title: {
-    default: "Mohamed Abdulla | Full-Stack & Cloud Engineer: MVPs in Weeks",
+    default: "Mohamed Abdulla | Full-Stack Engineer: Web, Mobile & Cloud",
     template: "%s | Mohamed Abdulla",
   },
   description:
-    "Full-stack and cloud engineer who builds and ships MVPs, Flutter apps and secure cloud infrastructure for founders. 4 years of remote work with an Australian company. Book a 15-minute call.",
+    "Full-stack engineer building web apps, Flutter mobile apps and secure cloud infrastructure. 4 years of remote work with an Australian company. Open to full-time remote roles and select projects. Book a 15-minute call.",
   icons: {
     icon: "/assets/abd-desk-3d.jpg",
     shortcut: "/assets/abd-desk-3d.jpg",
@@ -75,9 +75,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Mohamed Abdulla | Full-Stack & Cloud Engineer: MVPs in Weeks",
+    title: "Mohamed Abdulla | Full-Stack Engineer: Web, Mobile & Cloud",
     description:
-      "Full-stack and cloud engineer who builds and ships MVPs, Flutter apps and secure cloud infrastructure for founders. 4 years of remote work with an Australian company. Book a 15-minute call.",
+      "Full-stack engineer building web apps, Flutter mobile apps and secure cloud infrastructure. 4 years of remote work with an Australian company. Open to full-time remote roles and select projects. Book a 15-minute call.",
     url: "https://mohamedabdulla.vercel.app",
     siteName: "Mohamed Abdulla Portfolio",
     images: [
@@ -93,9 +93,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Abdulla | Full-Stack & Cloud Engineer: MVPs in Weeks",
+    title: "Mohamed Abdulla | Full-Stack Engineer: Web, Mobile & Cloud",
     description:
-      "Full-stack and cloud engineer who builds and ships MVPs, Flutter apps and secure cloud infrastructure for founders. 4 years of remote work with an Australian company. Book a 15-minute call.",
+      "Full-stack engineer building web apps, Flutter mobile apps and secure cloud infrastructure. 4 years of remote work with an Australian company. Open to full-time remote roles and select projects. Book a 15-minute call.",
     images: ["/assets/abd-desk-3d.jpg"],
   },
 };
