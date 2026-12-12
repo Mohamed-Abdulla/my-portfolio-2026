@@ -1,17 +1,34 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, FileText, Briefcase } from "lucide-react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FlipWords } from "../ui/FlipWords";
+import BookCallButton from "../ui/BookCallButton";
 import dynamic from "next/dynamic";
 
 // Dynamically import 3D WebGL Waving Grid background to bypass SSR/hydration limits
 const WavingGrid = dynamic(() => import("../three/WavingGrid"), { ssr: false });
 
+const proofPoints = [
+  { value: "3 weeks", label: "multi-cloud platform, built and shipped" },
+  { value: "4,000+", label: "users on a production Flutter app" },
+  { value: "40,000/sec", label: "Kafka records, load-tested" },
+];
+
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  // The 3D grid is decoration: skip it on phones and for visitors who asked for less motion.
+  const [showGrid, setShowGrid] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const update = () => setShowGrid(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -62,7 +79,7 @@ export default function Hero() {
       className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-[#090C10]"
     >
       {/* 3D WebGL Waving Wireframe Grid Backdrop */}
-      <WavingGrid />
+      {showGrid && <WavingGrid />}
 
       {/* Faded Background Spotlights */}
       <div className="glow-spotlight -top-20 -left-20 bg-primary/15 z-0 pointer-events-none" />
@@ -73,80 +90,72 @@ export default function Hero() {
         {/* Left Column: Intro text and call-to-actions */}
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial={reduceMotion ? false : "hidden"}
           animate="visible"
           className="lg:col-span-7 flex flex-col items-start text-left"
         >
           {/* Experience Badge */}
           <motion.div
             variants={itemVariants}
-            className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border-card-border mb-6 text-[10px] sm:text-xs font-semibold text-primary tracking-wide uppercase"
+            className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border-card-border mb-6 text-[11px] sm:text-xs font-semibold text-slate-300 tracking-wide"
           >
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            4 Years Remote (Australian Company) · Production Systems
+            Taking on new projects · 4 years remote with an Australian company
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-display leading-[1.05] mb-3"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-display leading-[1.08] mb-4"
           >
-            <span className="text-gradient-blue-teal">Mohamed Abdulla</span>
+            I build and ship your <span className="text-gradient-blue-teal">MVP in weeks</span>, not months.
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
             className="text-sm sm:text-base font-semibold text-secondary/90 font-mono tracking-wide mb-5"
           >
-            Full Stack Software Engineer · Product Reliability &amp; End-to-End Delivery
+            Mohamed Abdulla · Full-stack &amp; cloud engineer
           </motion.p>
-
-          <motion.h2
-            variants={itemVariants}
-            className="text-lg sm:text-xl font-semibold text-slate-200 font-display mb-5 flex flex-wrap items-center gap-x-1.5 gap-y-1"
-          >
-            <Briefcase className="w-5 h-5 text-primary shrink-0" />
-            <span>Architecting</span>
-            <FlipWords
-              words={[
-                "Cloud Automation",
-                "Distributed Systems",
-                "Product Reliability",
-                "AI-Native Engineering",
-              ]}
-              className="text-primary"
-            />
-          </motion.h2>
 
           <motion.p
             variants={itemVariants}
-            className="text-slate-400 font-sans max-w-xl text-base sm:text-[15px] mb-8 leading-relaxed"
+            className="text-slate-300 font-sans max-w-xl text-base sm:text-[15px] mb-8 leading-relaxed"
           >
-            <span className="text-slate-200 font-semibold">
-              Most engineers own a ticket. I own the whole system.
-            </span>{" "}
-            Backend, mobile, cloud infra, auth, and uptime—4 years remote for an Australian tech
-            company, with apps serving 4,000+ users, Kafka pipelines tested at 40,000
-            events/sec, and AI-assisted workflows to ship faster without cutting corners.
+            Web apps, Flutter mobile apps and the cloud, auth and security behind them, delivered by one engineer who
+            owns the whole system. Async-friendly, with weekly demos and overlap with Australian and European
+            mornings.
           </motion.p>
 
           {/* Action Buttons */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+            <BookCallButton variant="primary" label="Book a call" />
             <Link
               href="#work"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-linear-to-r from-primary to-secondary hover:opacity-90 text-black font-bold text-sm tracking-wide transition-all shadow-lg shadow-primary/15 w-full sm:w-auto justify-center"
-            >
-              Explore My Projects <ArrowRight className="w-4 h-4 text-black" />
-            </Link>
-            <Link
-              href="/resume"
               className="flex items-center gap-2 px-6 py-3.5 rounded-xl glass-panel border-card-border hover:border-secondary/50 hover:bg-slate-900/60 text-slate-200 font-bold text-sm tracking-wide transition-all w-full sm:w-auto justify-center"
             >
-              View Resume <FileText className="w-4 h-4 text-secondary" />
+              See the work <ArrowRight className="w-4 h-4 text-secondary" aria-hidden="true" />
             </Link>
           </motion.div>
+
+          {/* Proof strip */}
+          <motion.ul variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 w-full max-w-xl">
+            {proofPoints.map((point) => (
+              <li key={point.value} className="border-l-2 border-primary/60 pl-3">
+                <span className="block text-lg font-bold font-display text-white">{point.value}</span>
+                <span className="block text-xs text-slate-400 leading-snug">{point.label}</span>
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.p variants={itemVariants} className="mt-6 text-sm text-slate-400">
+            Hiring for a full-time role?{" "}
+            <Link href="/resume" className="text-secondary font-semibold underline-offset-4 hover:underline">
+              View my resume
+            </Link>
+          </motion.p>
 
           {/* Social Links */}
           <motion.div variants={itemVariants} className="flex items-center gap-4 mt-10">
