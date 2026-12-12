@@ -15,3 +15,5 @@ Lighthouse mobile, `/` (same method as the baseline):
 - After keeping hero text opaque in the server HTML: performance 100, accessibility 96, best-practices 96, SEO 100. LCP 1.1 s, TBT 50 ms, CLS 0.
 
 Known and unchanged: React hydration warning #418 appears in the console on the live site and on this branch (present before this work; not caused by it).
+
+After the review fix pass (hero image served through `next/image`, content visible before JavaScript, reduced-motion support): performance 100, accessibility 96, best-practices 96, SEO 100. LCP 1.1 s, TBT 40 ms, CLS 0.

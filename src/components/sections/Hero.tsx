@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import BookCallButton from "../ui/BookCallButton";
+import EmailFallback from "../ui/EmailFallback";
 import dynamic from "next/dynamic";
 
 // Dynamically import 3D WebGL Waving Grid background to bypass SSR/hydration limits
@@ -141,6 +143,10 @@ export default function Hero() {
             </Link>
           </motion.div>
 
+          <motion.div variants={itemVariants} className="mt-4">
+            <EmailFallback />
+          </motion.div>
+
           {/* Proof strip */}
           <motion.ul variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 w-full max-w-xl">
             {proofPoints.map((point) => (
@@ -180,14 +186,14 @@ export default function Hero() {
           style={{ perspective: 1000 }}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 1, scale: reduceMotion ? 1 : 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.75, type: "spring" }}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
+            onPointerMove={reduceMotion ? undefined : handlePointerMove}
+            onPointerLeave={reduceMotion ? undefined : handlePointerLeave}
             style={{
-              rotateX,
-              rotateY,
+              rotateX: reduceMotion ? 0 : rotateX,
+              rotateY: reduceMotion ? 0 : rotateY,
               transformStyle: "preserve-3d",
             }}
             className="relative w-76 h-76 sm:w-96 sm:h-96 rounded-3xl flex items-center justify-center bg-[#090C10]/85 border border-card-border p-3.5 sm:p-4 shadow-2xl shadow-primary/10 cursor-pointer will-change-transform"
@@ -201,7 +207,7 @@ export default function Hero() {
             {/* Subtle top-right live indicator outside image frame */}
             <div className="absolute -top-3 right-6 px-2.5 py-0.5 rounded-full bg-[#090C10] border border-primary/30 text-[9px] text-primary font-mono tracking-widest flex items-center gap-1.5 shadow-md pointer-events-none">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
               </span>
               PROD_DESK
@@ -212,9 +218,13 @@ export default function Hero() {
               className="relative w-full h-full rounded-2xl overflow-hidden border border-card-border/70 shadow-inner bg-[#090C10]"
               style={{ transform: "translateZ(18px)" }}
             >
-              <img
+              <Image
                 src="/assets/abd-desk-3d.jpg"
                 alt="Mohamed Abdulla 3D engineering workspace with books, laptop, and coffee mug"
+                width={768}
+                height={768}
+                priority
+                sizes="(min-width: 640px) 384px, 304px"
                 className="w-full h-full object-cover object-center select-none"
                 draggable={false}
               />

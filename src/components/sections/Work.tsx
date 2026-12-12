@@ -82,11 +82,11 @@ const featuredCaseStudies: CaseStudy[] = [
     architecture: [
       "Built partitioned Apache Kafka producers and Spring Boot consumers for real-time metering",
       "Load-tested end-to-end streaming pipelines to a measured throughput of 40,000 records/sec",
-      "Implemented backpressure handling and dead-letter recovery for zero data loss",
+      "Implemented backpressure handling and dead-letter recovery for failed records",
     ],
     tags: ["Java", "Spring Boot", "Apache Kafka", "Docker", "System Design"],
-    projectLink: "https://github.com/Mohamed-Abdulla",
-    codeLink: "https://github.com/Mohamed-Abdulla",
+    projectLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
+    codeLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
   },
   {
     title: "Colakin Corporate Platform",

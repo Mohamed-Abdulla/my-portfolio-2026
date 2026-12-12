@@ -2,6 +2,7 @@ import React from "react";
 import { CheckCircle2 } from "lucide-react";
 import { offersData } from "../../data/portfolioData";
 import BookCallButton from "../ui/BookCallButton";
+import EmailFallback from "../ui/EmailFallback";
 
 export default function Offers() {
   return (
@@ -40,6 +41,7 @@ export default function Offers() {
             </article>
           ))}
         </div>
+        <EmailFallback className="justify-center mt-8" />
       </div>
     </section>
   );

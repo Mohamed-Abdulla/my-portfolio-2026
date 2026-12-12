@@ -22,6 +22,7 @@ export default function About() {
   // Card 3: Live Production Node & Observability Telemetry
   const [cpuUsage, setCpuUsage] = useState([42, 68, 29, 36]);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       setCpuUsage((prev) =>
         prev.map((val) => {

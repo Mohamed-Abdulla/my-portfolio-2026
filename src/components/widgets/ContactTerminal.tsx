@@ -53,6 +53,15 @@ export default function ContactTerminal() {
         { text: "[?] Enter Your Name: ", type: "output" },
       ];
 
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // Show the whole intro at once instead of typing it out.
+        const show = setTimeout(() => {
+          setTerminalLogs(introLines);
+          setStep("name");
+        }, 0);
+        return () => clearTimeout(show);
+      }
+
       let currentIdx = 0;
       const interval = setInterval(() => {
         if (currentIdx < introLines.length) {

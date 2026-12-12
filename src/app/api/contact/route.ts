@@ -1,12 +1,27 @@
 import { NextResponse } from "next/server";
 import { formatTelegramText, parseContact } from "../../../lib/contact";
+import { createRateLimiter, isBodyTooLarge } from "../../../lib/rateLimit";
 
 const GENERIC_FAILURE = "Could not send your message right now. Please email me instead.";
+// 5 messages per visitor per 10 minutes (best effort per server instance; see lib/rateLimit.ts).
+const limiter = createRateLimiter({ max: 5, windowMs: 10 * 60 * 1000 });
+
+function clientKey(request: Request): string {
+  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+}
 
 export async function POST(request: Request) {
+  if (!limiter.allow(clientKey(request))) {
+    return NextResponse.json({ error: "Too many messages. Please try again later or email me." }, { status: 429 });
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    const raw = await request.text();
+    if (isBodyTooLarge(raw)) {
+      return NextResponse.json({ error: "Invalid request." }, { status: 413 });
+    }
+    body = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
