@@ -323,8 +323,8 @@ export const projectsData: IProject[] = [
     title: "Wattflow Energy Processing",
     description:
       "High-throughput distributed energy processing system built with Spring Boot, Apache Kafka (40,000 records/sec), Kong API Gateway, Keycloak + Redis Web BFF, gRPC, Swagger Portal, Next.js Web, and Flutter App.",
-    projectLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
-    codeLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
+    projectLink: "https://github.com/Mohamed-Abdulla/wattflow-backend",
+    codeLink: "https://github.com/Mohamed-Abdulla/wattflow-backend",
     imgUrl: "/assets/kafka.svg",
     tags: ["Backend/Services", "Full Stack", "Featured"],
     featured: true,
