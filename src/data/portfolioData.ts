@@ -4,6 +4,13 @@ export interface IAbout {
   imgUrl: string; // Path to local asset
 }
 
+export interface IOffer {
+  title: string;
+  outcome: string;
+  timeline: string;
+  includes: string[];
+}
+
 export interface IProject {
   title: string;
   description: string;
@@ -461,4 +468,40 @@ export const brandsData = [
   { name: "Skype", imgUrl: "/assets/circle.svg" },
   { name: "Bolt", imgUrl: "/assets/circle.svg" },
   { name: "New Balance", imgUrl: "/assets/circle.svg" },
+];
+
+export const offersData: IOffer[] = [
+  {
+    title: "AI-native MVP sprint",
+    outcome: "A working, deployed product your first users can try.",
+    timeline: "2-4 weeks",
+    includes: [
+      "Next.js front end with a FastAPI or Node backend",
+      "Auth, database and payments where the product needs them",
+      "Cloud deployment with CI/CD",
+      "Handover notes and a walkthrough call",
+    ],
+  },
+  {
+    title: "Flutter app plus backend",
+    outcome: "An iOS and Android app, with the backend it runs on.",
+    timeline: "Scope agreed up front",
+    includes: [
+      "One Flutter codebase for both stores",
+      "Login, subscriptions and payments",
+      "API and database built for the app",
+      "Release support for the App Store and Google Play",
+    ],
+  },
+  {
+    title: "Cloud, auth and security setup",
+    outcome: "Infrastructure that is repeatable, secured and monitored.",
+    timeline: "Starts with a short audit",
+    includes: [
+      "Terraform on AWS or Oracle Cloud",
+      "Keycloak, Kong and OAuth2/OIDC sign-in",
+      "Secrets in Vault or AWS Secrets Manager",
+      "CI/CD, logging and uptime monitoring",
+    ],
+  },
 ];
