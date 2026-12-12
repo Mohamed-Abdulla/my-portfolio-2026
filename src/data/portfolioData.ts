@@ -4,6 +4,13 @@ export interface IAbout {
   imgUrl: string; // Path to local asset
 }
 
+export interface IOffer {
+  title: string;
+  outcome: string;
+  timeline: string;
+  includes: string[];
+}
+
 export interface IProject {
   title: string;
   description: string;
@@ -40,7 +47,6 @@ export interface IResumeData {
   subtitle: string;
   profileSummary: string;
   email: string;
-  phone: string;
   github: string;
   linkedin: string;
   hashnode: string;
@@ -87,7 +93,6 @@ export const resumeInfo: IResumeData = {
   profileSummary:
     "Full Stack Software Engineer with 4 years of remote experience at an Australian technology company, owning production systems across backend APIs, identity and access management, event-driven services, observability, incident response, and cross-platform mobile apps. I use Claude and Google Antigravity daily with custom agent rules, skills, and Graphify codebase graphs to ship faster, while reviewing every AI-generated change against real architecture, security, and maintainability standards.",
   email: "abdabdulla78@gmail.com",
-  phone: "+91-6382344165",
   github: "https://github.com/Mohamed-Abdulla",
   linkedin: "https://www.linkedin.com/in/mohamed-abdulla-a4084922a/",
   hashnode: "https://mohamed786.hashnode.dev/",
@@ -206,10 +211,10 @@ export const resumeInfo: IResumeData = {
       ],
     },
     {
-      title: "AI-Native Media & Studio Pipeline",
-      subtitle: "claude-faceless-shorts-creator · Automated Video Studio",
+      title: "Video Studio",
+      subtitle: "AI-Assisted Video Production Workspace",
       bullets: [
-        "Built an automated video creation studio using Remotion TSX, Edge-TTS neural voices, and a Vite + React Studio UI driven by agentic workflows.",
+        "Built a video production workspace: a Vite + React web app (React Flow skills and architecture map, prompt builder, output gallery) on top of 16+ video-editing, animation and script-polish skills with Remotion renders for 9:16 and 16:9 outputs.",
       ],
     },
   ],
@@ -335,11 +340,11 @@ export const projectsData: IProject[] = [
     featured: true,
   },
   {
-    title: "AI-Native Media & Studio Pipeline",
+    title: "Video Studio",
     description:
-      "claude-faceless-shorts-creator: Automated vertical video production studio built with Remotion TSX, Edge-TTS neural voices, a Vite + React Studio UI, and structured agentic workflows.",
-    projectLink: "https://github.com/Mohamed-Abdulla/claude-faceless-shorts-creator",
-    codeLink: "https://github.com/Mohamed-Abdulla/claude-faceless-shorts-creator",
+      "AI-assisted video production workspace: a Vite + React web app (React Flow skills and architecture map, prompt builder, output gallery) on top of 16+ video-editing, animation and script-polish skills, with Remotion renders for vertical and widescreen video.",
+    projectLink: "#",
+    codeLink: "#",
     imgUrl: "/assets/react.png",
     tags: ["AI Engineering", "Full Stack", "Featured"],
     featured: true,
@@ -439,26 +444,38 @@ export const experienceTimeline: IExperienceTimeline[] = [
   },
 ];
 
-export const testimonialsData = [
+export const offersData: IOffer[] = [
   {
-    name: "Sarah",
-    company: "Netflix (Mock Client)",
-    feedback:
-      "Mohamed is an outstanding engineer! He has an exceptional eye for system design and builds extremely fast, reliable full-stack and mobile products.",
-    imgUrl: "/assets/circle.svg",
+    title: "AI-native MVP sprint",
+    outcome: "A working, deployed product your first users can try.",
+    timeline: "2-4 weeks",
+    includes: [
+      "Next.js front end with a FastAPI or Node backend",
+      "Auth, database and payments where the product needs them",
+      "Cloud deployment with CI/CD",
+      "Handover notes and a walkthrough call",
+    ],
   },
   {
-    name: "Mark",
-    company: "Facebook (Mock Client)",
-    feedback:
-      "Excellent developer. His grasp of complex distributed pipelines (Kafka/RabbitMQ) and custom authentication frameworks is top notch.",
-    imgUrl: "/assets/circle.svg",
+    title: "Flutter app plus backend",
+    outcome: "An iOS and Android app, with the backend it runs on.",
+    timeline: "Scope agreed up front",
+    includes: [
+      "One Flutter codebase for both stores",
+      "Login, subscriptions and payments",
+      "API and database built for the app",
+      "Release support for the App Store and Google Play",
+    ],
   },
-];
-
-export const brandsData = [
-  { name: "Spotify", imgUrl: "/assets/circle.svg" },
-  { name: "Skype", imgUrl: "/assets/circle.svg" },
-  { name: "Bolt", imgUrl: "/assets/circle.svg" },
-  { name: "New Balance", imgUrl: "/assets/circle.svg" },
+  {
+    title: "Cloud, auth and security setup",
+    outcome: "Infrastructure that is repeatable, secured and monitored.",
+    timeline: "Starts with a short audit",
+    includes: [
+      "Terraform on AWS or Oracle Cloud",
+      "Keycloak, Kong and OAuth2/OIDC sign-in",
+      "Secrets in Vault or AWS Secrets Manager",
+      "CI/CD, logging and uptime monitoring",
+    ],
+  },
 ];

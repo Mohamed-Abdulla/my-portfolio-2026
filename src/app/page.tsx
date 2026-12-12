@@ -1,6 +1,8 @@
 import React from "react";
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/sections/Hero";
+import Offers from "../components/sections/Offers";
+import HowWeWork from "../components/sections/HowWeWork";
 import Highlights from "../components/sections/Highlights";
 import About from "../components/sections/About";
 import Work from "../components/sections/Work";
@@ -17,9 +19,11 @@ export default function Home() {
       <main className="grow">
         {/* Sections container */}
         <Hero />
+        <Offers />
+        <Work />
+        <HowWeWork />
         <Highlights />
         <About />
-        <Work />
         <Skills />
         <Experience />
         <Contact />

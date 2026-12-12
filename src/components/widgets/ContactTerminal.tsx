@@ -53,6 +53,15 @@ export default function ContactTerminal() {
         { text: "[?] Enter Your Name: ", type: "output" },
       ];
 
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // Show the whole intro at once instead of typing it out.
+        const show = setTimeout(() => {
+          setTerminalLogs(introLines);
+          setStep("name");
+        }, 0);
+        return () => clearTimeout(show);
+      }
+
       let currentIdx = 0;
       const interval = setInterval(() => {
         if (currentIdx < introLines.length) {
@@ -271,6 +280,7 @@ export default function ContactTerminal() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
+              maxLength={step === "name" ? 100 : step === "email" ? 254 : 2000}
               className="flex-1 bg-transparent border-none outline-none text-white font-bold caret-accent-teal font-mono placeholder:text-slate-600"
               placeholder={
                 step === "name"

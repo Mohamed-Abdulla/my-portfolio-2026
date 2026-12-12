@@ -66,7 +66,7 @@ export default function Highlights() {
             return (
               <motion.div
                 key={item.metric}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: index * 0.06 }}

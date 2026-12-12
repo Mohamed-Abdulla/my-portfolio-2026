@@ -6,7 +6,6 @@ import {
   Download,
   ArrowLeft,
   Mail,
-  Phone,
   Globe,
   ExternalLink,
   Briefcase,
@@ -93,14 +92,6 @@ export default function ResumePage() {
             >
               <Mail className="w-3.5 h-3.5 text-slate-400 print:text-black" />
               <span>{resumeInfo.email}</span>
-            </a>
-            <span className="text-slate-600 print:text-slate-400">·</span>
-            <a
-              href={`tel:${resumeInfo.phone}`}
-              className="flex items-center gap-1 hover:text-[#10B981] transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-slate-400 print:text-black" />
-              <span>{resumeInfo.phone}</span>
             </a>
             <span className="text-slate-600 print:text-slate-400">·</span>
             <a

@@ -1,19 +1,39 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowRight, FileText, Briefcase } from "lucide-react";
+import Image from "next/image";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FlipWords } from "../ui/FlipWords";
+import BookCallButton from "../ui/BookCallButton";
+import EmailFallback from "../ui/EmailFallback";
 import dynamic from "next/dynamic";
 
 // Dynamically import 3D WebGL Waving Grid background to bypass SSR/hydration limits
 const WavingGrid = dynamic(() => import("../three/WavingGrid"), { ssr: false });
 
+const proofPoints = [
+  { value: "3 weeks", label: "multi-cloud platform, built and shipped" },
+  { value: "4,000+", label: "users on a production Flutter app" },
+  { value: "40,000/sec", label: "Kafka records, load-tested" },
+];
+
 export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  // The 3D grid is decoration: skip it on phones and for visitors who asked for less motion.
+  const [showGrid, setShowGrid] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const update = () => setShowGrid(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
   const containerVariants = {
-    hidden: { opacity: 0 },
+    // Text stays opaque in the server HTML so it paints before JavaScript loads (LCP, no-JS visitors).
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -24,7 +44,7 @@ export default function Hero() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 1, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
@@ -62,7 +82,7 @@ export default function Hero() {
       className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-[#090C10]"
     >
       {/* 3D WebGL Waving Wireframe Grid Backdrop */}
-      <WavingGrid />
+      {showGrid && <WavingGrid />}
 
       {/* Faded Background Spotlights */}
       <div className="glow-spotlight -top-20 -left-20 bg-primary/15 z-0 pointer-events-none" />
@@ -73,80 +93,69 @@ export default function Hero() {
         {/* Left Column: Intro text and call-to-actions */}
         <motion.div
           variants={containerVariants}
-          initial="hidden"
+          initial={reduceMotion ? false : "hidden"}
           animate="visible"
           className="lg:col-span-7 flex flex-col items-start text-left"
         >
           {/* Experience Badge */}
           <motion.div
             variants={itemVariants}
-            className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border-card-border mb-6 text-[10px] sm:text-xs font-semibold text-primary tracking-wide uppercase"
+            className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border-card-border mb-6 text-[11px] sm:text-xs font-semibold text-slate-300 tracking-wide"
           >
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            4 Years Remote (Australian Company) · Production Systems
+            Open to full-time remote roles and select projects
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-6xl md:text-7xl font-extrabold font-display leading-[1.05] mb-3"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-display leading-[1.08] mb-4"
           >
-            <span className="text-gradient-blue-teal">Mohamed Abdulla</span>
+            I build and ship <span className="text-gradient-blue-teal">full-stack products</span>, web and mobile, from API to cloud.
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
             className="text-sm sm:text-base font-semibold text-secondary/90 font-mono tracking-wide mb-5"
           >
-            Full Stack Software Engineer · Product Reliability &amp; End-to-End Delivery
+            Mohamed Abdulla · Full-stack &amp; cloud engineer
           </motion.p>
-
-          <motion.h2
-            variants={itemVariants}
-            className="text-lg sm:text-xl font-semibold text-slate-200 font-display mb-5 flex flex-wrap items-center gap-x-1.5 gap-y-1"
-          >
-            <Briefcase className="w-5 h-5 text-primary shrink-0" />
-            <span>Architecting</span>
-            <FlipWords
-              words={[
-                "Cloud Automation",
-                "Distributed Systems",
-                "Product Reliability",
-                "AI-Native Engineering",
-              ]}
-              className="text-primary"
-            />
-          </motion.h2>
 
           <motion.p
             variants={itemVariants}
-            className="text-slate-400 font-sans max-w-xl text-base sm:text-[15px] mb-8 leading-relaxed"
+            className="text-slate-300 font-sans max-w-xl text-base sm:text-[15px] mb-8 leading-relaxed"
           >
-            <span className="text-slate-200 font-semibold">
-              Most engineers own a ticket. I own the whole system.
-            </span>{" "}
-            Backend, mobile, cloud infra, auth, and uptime—4 years remote for an Australian tech
-            company, with apps serving 4,000+ users, Kafka pipelines tested at 40,000
-            events/sec, and AI-assisted workflows to ship faster without cutting corners.
+            Web apps, Flutter mobile apps and the cloud, auth and security behind them, delivered by one engineer who
+            owns the whole system. Async-friendly, with weekly demos and overlap with Australian and European
+            mornings.
           </motion.p>
 
           {/* Action Buttons */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-            <Link
-              href="#work"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-linear-to-r from-primary to-secondary hover:opacity-90 text-black font-bold text-sm tracking-wide transition-all shadow-lg shadow-primary/15 w-full sm:w-auto justify-center"
-            >
-              Explore My Projects <ArrowRight className="w-4 h-4 text-black" />
-            </Link>
+            <BookCallButton variant="primary" label="Book a call" />
             <Link
               href="/resume"
               className="flex items-center gap-2 px-6 py-3.5 rounded-xl glass-panel border-card-border hover:border-secondary/50 hover:bg-slate-900/60 text-slate-200 font-bold text-sm tracking-wide transition-all w-full sm:w-auto justify-center"
             >
-              View Resume <FileText className="w-4 h-4 text-secondary" />
+              View Resume <ArrowRight className="w-4 h-4 text-secondary" aria-hidden="true" />
             </Link>
           </motion.div>
+
+          <motion.div variants={itemVariants} className="mt-4">
+            <EmailFallback />
+          </motion.div>
+
+          {/* Proof strip */}
+          <motion.ul variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 w-full max-w-xl">
+            {proofPoints.map((point) => (
+              <li key={point.value} className="border-l-2 border-primary/60 pl-3">
+                <span className="block text-lg font-bold font-display text-white">{point.value}</span>
+                <span className="block text-xs text-slate-400 leading-snug">{point.label}</span>
+              </li>
+            ))}
+          </motion.ul>
 
           {/* Social Links */}
           <motion.div variants={itemVariants} className="flex items-center gap-4 mt-10">
@@ -177,14 +186,14 @@ export default function Hero() {
           style={{ perspective: 1000 }}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 1, scale: reduceMotion ? 1 : 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.75, type: "spring" }}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
+            onPointerMove={reduceMotion ? undefined : handlePointerMove}
+            onPointerLeave={reduceMotion ? undefined : handlePointerLeave}
             style={{
-              rotateX,
-              rotateY,
+              rotateX: reduceMotion ? 0 : rotateX,
+              rotateY: reduceMotion ? 0 : rotateY,
               transformStyle: "preserve-3d",
             }}
             className="relative w-76 h-76 sm:w-96 sm:h-96 rounded-3xl flex items-center justify-center bg-[#090C10]/85 border border-card-border p-3.5 sm:p-4 shadow-2xl shadow-primary/10 cursor-pointer will-change-transform"
@@ -198,7 +207,7 @@ export default function Hero() {
             {/* Subtle top-right live indicator outside image frame */}
             <div className="absolute -top-3 right-6 px-2.5 py-0.5 rounded-full bg-[#090C10] border border-primary/30 text-[9px] text-primary font-mono tracking-widest flex items-center gap-1.5 shadow-md pointer-events-none">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary"></span>
               </span>
               PROD_DESK
@@ -209,9 +218,13 @@ export default function Hero() {
               className="relative w-full h-full rounded-2xl overflow-hidden border border-card-border/70 shadow-inner bg-[#090C10]"
               style={{ transform: "translateZ(18px)" }}
             >
-              <img
+              <Image
                 src="/assets/abd-desk-3d.jpg"
                 alt="Mohamed Abdulla 3D engineering workspace with books, laptop, and coffee mug"
+                width={768}
+                height={768}
+                priority
+                sizes="(min-width: 640px) 384px, 304px"
                 className="w-full h-full object-cover object-center select-none"
                 draggable={false}
               />

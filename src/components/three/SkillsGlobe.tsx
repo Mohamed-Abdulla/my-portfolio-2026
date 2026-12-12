@@ -84,9 +84,14 @@ function Cloud({ count }: { count: number }) {
     return list;
   }, [count]);
 
+  // Visitors who asked for less motion get a still globe (they can still drag it).
+  const reducedMotion = useRef(
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
   // Spin the globe slowly
   useFrame(() => {
-    if (groupRef.current) {
+    if (groupRef.current && !reducedMotion.current) {
       groupRef.current.rotation.y += 0.002;
       groupRef.current.rotation.x += 0.001;
     }

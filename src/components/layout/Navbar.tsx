@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { BOOKING_URL } from "../../lib/site";
 
 const navLinks = [
   { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
+  { name: "Offers", href: "#offers" },
   { name: "Work", href: "#work" },
+  { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Experience", href: "#experience" },
   { name: "Contact", href: "#contact" },
@@ -137,13 +139,24 @@ export default function Navbar() {
               Back to Home
             </Link>
           ) : (
-            <Link
-              href="/resume"
-              className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-linear-to-r from-primary to-secondary hover:from-primary/80 hover:to-secondary/80 text-black font-semibold text-sm tracking-wide transition-all shadow-lg shadow-primary/10"
-            >
-              View Resume
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            <>
+              <Link
+                href="/resume"
+                className="text-sm font-medium tracking-wide text-slate-400 hover:text-white transition-colors"
+              >
+                Resume
+              </Link>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-5 py-2 rounded-full bg-linear-to-r from-primary to-secondary hover:from-primary/80 hover:to-secondary/80 text-black font-semibold text-sm tracking-wide transition-all shadow-lg shadow-primary/10"
+              >
+                Book a call
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </>
           )}
         </div>
 
@@ -200,11 +213,21 @@ export default function Navbar() {
               <Link
                 href="/resume"
                 onClick={() => setIsOpen(false)}
-                className="w-full flex items-center justify-center gap-1.5 py-3 rounded-xl bg-linear-to-r from-primary to-secondary text-black font-semibold tracking-wide text-center"
+                className="w-full flex items-center justify-center py-3 rounded-xl glass-panel border-card-border text-slate-200 font-semibold text-sm"
               >
-                View Resume
-                <ArrowUpRight className="w-4 h-4" />
+                Resume
               </Link>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="w-full flex items-center justify-center gap-1.5 py-3 rounded-xl bg-linear-to-r from-primary to-secondary text-black font-semibold text-sm"
+              >
+                Book a call
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
             </div>
           </motion.div>
         )}
