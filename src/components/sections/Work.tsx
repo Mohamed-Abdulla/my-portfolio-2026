@@ -85,8 +85,8 @@ const featuredCaseStudies: CaseStudy[] = [
       "Implemented backpressure handling and dead-letter recovery for failed records",
     ],
     tags: ["Java", "Spring Boot", "Apache Kafka", "Docker", "System Design"],
-    projectLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
-    codeLink: "https://github.com/Mohamed-Abdulla/wattflow-web",
+    projectLink: "https://github.com/Mohamed-Abdulla/wattflow-backend",
+    codeLink: "https://github.com/Mohamed-Abdulla/wattflow-backend",
   },
   {
     title: "Colakin Corporate Platform",
