@@ -26,11 +26,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mohamedabdulla.vercel.app"),
   title: {
-    default: "Mohamed Abdulla | Full Stack Software Engineer · Product Reliability & End-to-End Delivery",
+    default: "Mohamed Abdulla | Full-Stack & Cloud Engineer: MVPs in Weeks",
     template: "%s | Mohamed Abdulla",
   },
   description:
-    "Full Stack Software Engineer with 4 years of remote experience (Australian company) owning production systems end to end: TypeScript, Python, FastAPI, NestJS, Next.js, Flutter, Terraform, AWS, OCI, Kong, Keycloak, and ELK observability.",
+    "Full-stack and cloud engineer who builds and ships MVPs, Flutter apps and secure cloud infrastructure for founders. 4 years of remote work with an Australian company. Book a 15-minute call.",
   icons: {
     icon: "/assets/abd-desk-3d.jpg",
     shortcut: "/assets/abd-desk-3d.jpg",
@@ -75,9 +75,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Mohamed Abdulla | Full Stack Software Engineer · Product Reliability",
+    title: "Mohamed Abdulla | Full-Stack & Cloud Engineer: MVPs in Weeks",
     description:
-      "4 Years Full-Time Remote (Australian Company). End-to-end ownership from architecture & zero-trust IAM to multi-cloud IaC, Flutter mobile apps, and production reliability.",
+      "Full-stack and cloud engineer who builds and ships MVPs, Flutter apps and secure cloud infrastructure for founders. 4 years of remote work with an Australian company. Book a 15-minute call.",
     url: "https://mohamedabdulla.vercel.app",
     siteName: "Mohamed Abdulla Portfolio",
     images: [
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
         url: "/assets/abd-desk-3d.jpg",
         width: 1024,
         height: 1024,
-        alt: "Mohamed Abdulla — Full Stack Software Engineer",
+        alt: "Mohamed Abdulla, full-stack and cloud engineer",
       },
     ],
     type: "website",
@@ -93,9 +93,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Abdulla | Full Stack Software Engineer · Product Reliability",
+    title: "Mohamed Abdulla | Full-Stack & Cloud Engineer: MVPs in Weeks",
     description:
-      "4 Years Full-Time Remote (Australian Company). TypeScript, Python, FastAPI, NestJS, Next.js, Flutter, Terraform, Kong/Keycloak, and AI-native engineering.",
+      "Full-stack and cloud engineer who builds and ships MVPs, Flutter apps and secure cloud infrastructure for founders. 4 years of remote work with an Australian company. Book a 15-minute call.",
     images: ["/assets/abd-desk-3d.jpg"],
   },
 };
