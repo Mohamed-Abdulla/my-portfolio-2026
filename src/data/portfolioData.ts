@@ -47,7 +47,6 @@ export interface IResumeData {
   subtitle: string;
   profileSummary: string;
   email: string;
-  phone: string;
   github: string;
   linkedin: string;
   hashnode: string;
@@ -94,7 +93,6 @@ export const resumeInfo: IResumeData = {
   profileSummary:
     "Full Stack Software Engineer with 4 years of remote experience at an Australian technology company, owning production systems across backend APIs, identity and access management, event-driven services, observability, incident response, and cross-platform mobile apps. I use Claude and Google Antigravity daily with custom agent rules, skills, and Graphify codebase graphs to ship faster, while reviewing every AI-generated change against real architecture, security, and maintainability standards.",
   email: "abdabdulla78@gmail.com",
-  phone: "+91-6382344165",
   github: "https://github.com/Mohamed-Abdulla",
   linkedin: "https://www.linkedin.com/in/mohamed-abdulla-a4084922a/",
   hashnode: "https://mohamed786.hashnode.dev/",
