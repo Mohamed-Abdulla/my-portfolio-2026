@@ -271,6 +271,7 @@ export default function ContactTerminal() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
+              maxLength={step === "name" ? 100 : step === "email" ? 254 : 2000}
               className="flex-1 bg-transparent border-none outline-none text-white font-bold caret-accent-teal font-mono placeholder:text-slate-600"
               placeholder={
                 step === "name"
