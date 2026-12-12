@@ -30,7 +30,8 @@ export default function Hero() {
   }, []);
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    // Text stays opaque in the server HTML so it paints before JavaScript loads (LCP, no-JS visitors).
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -41,7 +42,7 @@ export default function Hero() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 1, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
