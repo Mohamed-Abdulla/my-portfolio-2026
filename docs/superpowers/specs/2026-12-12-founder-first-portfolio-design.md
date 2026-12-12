@@ -39,7 +39,7 @@ Interface:
 3. Swap the template. Rejected: loses the interactive widgets that set him apart.
 
 ## Design
-Home page order: Hero (promise, proof strip, Book a call, See the work) → Offers (3 cards) → Case studies (4, each: problem, what he built, result) → How we work (async, weekly demos, IST overlap with AU/EU, fixed scope) → Skills → About → Contact. Header primary button changes from "View Resume" to "Book a call"; "Resume" becomes a normal link.
+Home page order: Hero (badge "Open to full-time remote roles and select projects"; headline "I build and ship full-stack products, web and mobile, from API to cloud."; proof strip; equal-size "Book a call" and "View Resume" buttons, per the user's later decision) → Offers (3 cards) → Case studies (4, each: problem, what he built, result) → How we work (async, weekly demos, IST overlap with AU/EU, fixed scope) → Skills → About → Contact. Header primary button changes from "View Resume" to "Book a call"; "Resume" becomes a normal link.
 
 Booking link: one constant `BOOKING_URL` (from an environment variable with a safe default), used by every button. Plain `<a target="_blank" rel="noopener noreferrer">`, no embedded script (keeps the page fast and avoids third-party cookies). A visible `mailto:` fallback next to it. Cal.com event: 15 minutes, availability in IST windows that overlap AU, EU and US mornings, minimum notice, a buffer, and a short intake question ("What are you building?").
 

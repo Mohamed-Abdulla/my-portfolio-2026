@@ -104,14 +104,14 @@ export default function Hero() {
               <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            Taking on new projects · 4 years remote with an Australian company
+            Open to full-time remote roles and select projects
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
             className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-display leading-[1.08] mb-4"
           >
-            I build and ship your <span className="text-gradient-blue-teal">MVP in weeks</span>, not months.
+            I build and ship <span className="text-gradient-blue-teal">full-stack products</span>, web and mobile, from API to cloud.
           </motion.h1>
 
           <motion.p
@@ -134,10 +134,10 @@ export default function Hero() {
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
             <BookCallButton variant="primary" label="Book a call" />
             <Link
-              href="#work"
+              href="/resume"
               className="flex items-center gap-2 px-6 py-3.5 rounded-xl glass-panel border-card-border hover:border-secondary/50 hover:bg-slate-900/60 text-slate-200 font-bold text-sm tracking-wide transition-all w-full sm:w-auto justify-center"
             >
-              See the work <ArrowRight className="w-4 h-4 text-secondary" aria-hidden="true" />
+              View Resume <ArrowRight className="w-4 h-4 text-secondary" aria-hidden="true" />
             </Link>
           </motion.div>
 
@@ -150,13 +150,6 @@ export default function Hero() {
               </li>
             ))}
           </motion.ul>
-
-          <motion.p variants={itemVariants} className="mt-6 text-sm text-slate-400">
-            Hiring for a full-time role?{" "}
-            <Link href="/resume" className="text-secondary font-semibold underline-offset-4 hover:underline">
-              View my resume
-            </Link>
-          </motion.p>
 
           {/* Social Links */}
           <motion.div variants={itemVariants} className="flex items-center gap-4 mt-10">
